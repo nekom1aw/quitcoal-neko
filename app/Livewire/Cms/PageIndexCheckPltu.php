@@ -3,58 +3,99 @@
 namespace App\Livewire\Cms;
 
 use Livewire\Component;
-use Livewire\WithPagination;
 use Illuminate\Support\Facades\DB;
 
 class PageIndexCheckPltu extends Component
 {
-    use WithPagination;
-
     public $deleteId = null;
     public string $jenisPltu = '';
     public string $search = '';
+    // Saringan kelengkapan: semua | belum | lengkap
+    public string $saring = 'semua';
+    public $page = 1;
+    public $perPage = 15;
+
+    protected $queryString = [
+        'search' => ['except' => ''],
+        'jenisPltu' => ['except' => '', 'as' => 'jenis'],
+        'saring' => ['except' => 'semua'],
+        'page' => ['except' => 1],
+    ];
 
     public function updatedSearch()
     {
-        $this->resetPage();
+        $this->page = 1;
     }
 
     public function updatedJenisPltu()
     {
-        $this->resetPage();
+        $this->page = 1;
     }
 
-    public function delete()
+    public function saringKelengkapan(string $nilai)
     {
-        if ($this->deleteId) {
-            DB::table('profil_pltu')->where('id', $this->deleteId)->delete();
-            $this->deleteId = null;
-            $this->resetPage();
+        $this->saring = in_array($nilai, ['belum', 'lengkap'], true) ? $nilai : 'semua';
+        $this->page = 1;
+    }
+
+    public function delete($id = null)
+    {
+        $id = $id ?? $this->deleteId;
+        $this->deleteId = null;
+
+        if ($id && DB::table('profil_pltu')->where('id', $id)->delete()) {
+            $this->dispatch('kabar', pesan: 'Profil PLTU dihapus.');
         }
+    }
+
+    // Data yang dipakai situs: koordinat untuk titik di peta, kapasitas dan provinsi untuk ringkasan
+    // di halaman Check PLTU. Profil disebut lengkap kalau ketiganya terisi.
+    private function lengkap($q, bool $ya = true)
+    {
+        $syarat = "(latitude is not null and longitude is not null and coalesce(kapasitas, '') <> '' and coalesce(level_3, '') <> '')";
+
+        return $q->whereRaw($ya ? $syarat : "not {$syarat}");
     }
 
     public function render()
     {
-        $profilPltu = DB::table('profil_pltu')
-            ->select(
-                'id',
-                'nama_pltu',
-                'level_2 as pulau',
-                'level_6 as desa',
-                'status'
-            )
+        $query = DB::table('profil_pltu')
             ->when(in_array($this->jenisPltu, ['captive', 'non captive'], true), function ($query) {
                 $query->where('jenis_pltu', $this->jenisPltu);
             })
             ->when(trim($this->search) !== '', function ($query) {
-                $query->where('nama_pltu', 'like', '%' . trim($this->search) . '%');
+                $kata = '%' . trim($this->search) . '%';
+                $query->where(function ($q) use ($kata) {
+                    $q->where('nama_pltu', 'like', $kata)->orWhere('level_3', 'like', $kata)->orWhere('level_4', 'like', $kata);
+                });
             })
-            ->orderBy('nama_pltu')
+            ->when($this->saring === 'lengkap', fn ($q) => $this->lengkap($q))
+            ->when($this->saring === 'belum', fn ($q) => $this->lengkap($q, false));
+
+        $total = $query->count();
+        $lastPage = max(1, (int) ceil($total / $this->perPage));
+        $this->page = max(1, min((int) $this->page, $lastPage));
+
+        $profilPltu = $query
+            ->select('id', 'nama_pltu', 'jenis_pltu', 'status', 'kapasitas', 'image', 'level_2', 'level_3', 'level_4', 'level_6', 'latitude', 'longitude')
+            ->orderByRaw('trim(nama_pltu)')
             ->orderBy('id')
-            ->paginate(20);
+            ->offset(($this->page - 1) * $this->perPage)
+            ->limit($this->perPage)
+            ->get();
+
+        $jumlahSemua = DB::table('profil_pltu')->count();
+        $jumlahLengkap = $this->lengkap(DB::table('profil_pltu'))->count();
 
         return view('livewire.cms.page-index-check-pltu', [
-            'profilPltu' => $profilPltu
+            'profilPltu' => $profilPltu,
+            'lastPage' => $lastPage,
+            'total' => $total,
+            'awal' => $total ? ($this->page - 1) * $this->perPage + 1 : 0,
+            'akhir' => min($total, $this->page * $this->perPage),
+            'jumlahSemua' => $jumlahSemua,
+            'jumlahLengkap' => $jumlahLengkap,
+            'jumlahBelum' => $jumlahSemua - $jumlahLengkap,
         ]);
     }
 }

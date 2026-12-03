@@ -16,6 +16,11 @@ Route::get('/pltu/login', [CmsController::class, 'login'])->name('login');
 // Login biometrik (passkey/WebAuthn): minta tantangan, lalu kirim tanda tangan perangkat
 Route::post('/pltu/passkey/opsi', [PasskeyController::class, 'opsiMasuk'])->middleware('throttle:30,1')->name('passkey.opsi');
 Route::post('/pltu/passkey/masuk', [PasskeyController::class, 'masuk'])->middleware('throttle:30,1')->name('passkey.masuk');
+// Face unlock lewat kamera (hanya di browser yang sudah didaftarkan dari menu Keamanan)
+Route::post('/pltu/wajah/tantangan', [\App\Http\Controllers\WajahController::class, 'tantangan'])->middleware('throttle:30,1')->name('wajah.tantangan');
+Route::post('/pltu/wajah/masuk', [\App\Http\Controllers\WajahController::class, 'masuk'])->middleware('throttle:30,1')->name('wajah.masuk');
+// Tanpa throttle: dipanggil tiap halaman login dibuka, dan penghitung throttle dipakai bersama rute login di atas
+Route::post('/pltu/wajah/cek', [\App\Http\Controllers\WajahController::class, 'cek'])->name('wajah.cek');
 
 
 Route::get('/get-data', [PltuServiceController::class, 'getMarker']);
@@ -220,6 +225,8 @@ Route::middleware(LanguageMiddleware::class)
         Route::post('/passkey/opsi', [PasskeyController::class, 'opsiDaftar'])->name('passkey.opsi');
         Route::post('/passkey', [PasskeyController::class, 'daftar'])->name('passkey.daftar');
         Route::delete('/passkey/{id}', [PasskeyController::class, 'hapus'])->whereNumber('id')->name('passkey.hapus');
+        Route::post('/wajah', [\App\Http\Controllers\WajahController::class, 'daftar'])->name('wajah.daftar');
+        Route::delete('/wajah/{id}', [\App\Http\Controllers\WajahController::class, 'hapus'])->whereNumber('id')->name('wajah.hapus');
 
         // Artikel
         Route::get('/artikel', [CmsController::class, 'artikelIndex'])->name('artikel.index');

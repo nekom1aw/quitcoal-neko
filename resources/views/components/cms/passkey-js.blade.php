@@ -25,7 +25,12 @@
                 body: isi ? JSON.stringify(isi) : null,
             });
             const data = await res.json().catch(() => ({}));
-            if (!res.ok) throw new Error(data.pesan || data.message || "Permintaan gagal (" + res.status + ").");
+            if (!res.ok) {
+                const galat = new Error(data.pesan || data.message || "Permintaan gagal (" + res.status + ").");
+                galat.status = res.status;
+                galat.kode = data.kode;
+                throw galat;
+            }
             return data;
         };
 
@@ -37,7 +42,32 @@
             return e.message || "Terjadi kesalahan.";
         };
 
+        // Penanda di browser ini (bukan data rahasia): perangkat ini sudah punya passkey untuk CMS,
+        // dipakai halaman login untuk langsung meminta wajah/sidik jari.
+        const KUNCI = "qc_passkey", KUNCI_TOLAK = "qc_passkey_nanti";
+        const simpanan = {
+            baca: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+            tulis: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
+        };
+        const ua = navigator.userAgent;
+        const ios = /iPhone|iPad/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+
         return {
+            terdaftar: () => simpanan.baca(KUNCI) === "1",
+            tandai: (ya) => simpanan.tulis(KUNCI, ya ? "1" : null),
+            ditolak: () => simpanan.baca(KUNCI_TOLAK) === "1",
+            tolak: () => simpanan.tulis(KUNCI_TOLAK, "1"),
+
+            // Nama cara buka kunci di perangkat ini, untuk tulisan tombol
+            metode: () => ios ? "Face ID / Touch ID" : /Android/.test(ua) ? "wajah / sidik jari"
+                : /Mac/.test(ua) ? "Touch ID" : /Windows/.test(ua) ? "Windows Hello" : "biometrik perangkat",
+            namaPerangkat: () => /iPhone/.test(ua) ? "iPhone" : ios ? "iPad" : /Android/.test(ua) ? "Ponsel Android"
+                : /Mac/.test(ua) ? "Mac" : /Windows/.test(ua) ? "PC Windows" : "Perangkat",
+            // Perangkat punya pembaca wajah/sidik jari (atau PIN perangkat) bawaan
+            adaBiometrik: async () => {
+                try { return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch { return false; }
+            },
+
             // Passkey terikat ke nama domain, jadi tidak bisa dipakai di alamat IP (mis. 127.0.0.1)
             dukung: () => !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext)
                 && !/^[0-9.]+$|:/.test(location.hostname),

@@ -63,7 +63,10 @@ class CmsController extends Controller
         $passkey = \Illuminate\Support\Facades\DB::table('account_passkeys')
             ->where('account_id', session('account_id'))->orderByDesc('id')->get(['id', 'nama', 'created_at', 'last_used_at']);
 
-        return view('cms.page-keamanan', compact('akun', 'passkey'));
+        $wajah = \Illuminate\Support\Facades\DB::table('account_faces')
+            ->where('account_id', session('account_id'))->orderByDesc('id')->get(['id', 'nama', 'gagal', 'created_at', 'last_used_at']);
+
+        return view('cms.page-keamanan', compact('akun', 'passkey', 'wajah'));
     }
 
     //Artikel

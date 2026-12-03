@@ -10,6 +10,7 @@
   @vite('resources/css/app.css')
   @livewireStyles
   @include('components.cms.passkey-js')
+  @include('components.cms.wajah-js')
 
 </head>
 

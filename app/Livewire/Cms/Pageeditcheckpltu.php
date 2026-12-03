@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\On;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class Pageeditcheckpltu extends Component
 {
@@ -74,7 +75,8 @@ class Pageeditcheckpltu extends Component
         $this->coal_source = $pltu->coal_source;
         $this->alternate_fuel = $pltu->alternate_fuel;
 
-        $this->captive = $pltu->captive;
+        // Di database tersimpan 1/0; di form berupa sakelar
+        $this->captive = (bool) $pltu->captive;
         $this->captive_industry_use = $pltu->captive_industry_use;
         $this->captive_residential_use = $pltu->captive_residential_use;
 
@@ -190,15 +192,71 @@ class Pageeditcheckpltu extends Component
         $this->longitude = $longitude;
     }
 
+    // Kolom teks pendek (varchar 255) dan kolom angka bulat di tabel profil_pltu
+    private const TEKS = [
+        'unit', 'teknologi_pembangkit', 'status', 'kapasitas', 'konsumsi_batubara_tahun',
+        'mata_uang_nilai_investasi', 'nilai_investasi', 'program_pemerintah', 'lembaga_pemberi_pinjaman', 'pinjaman',
+        'mata_uang_nilai_pinjaman', 'nilai_pinjaman', 'pengelolaan_1', 'pengelolaan_2', 'pengelola', 'kontraktor_konstruksi',
+        'combustion_technology', 'coal_type', 'coal_source', 'alternate_fuel', 'captive_industry_use', 'captive_residential_use',
+    ];
+    private const TAHUN = ['tahun_pembangunan' => 'Tahun pembangunan', 'beroperasi' => 'Mulai beroperasi', 'berakhir' => 'Tahun berakhir'];
+
     public function update()
     {
-        $this->validate([
+        // Kolom angka yang dikosongkan disimpan sebagai kosong (NULL), bukan teks kosong
+        foreach ([...array_keys(self::TAHUN), 'plant_age_years', 'latitude', 'longitude'] as $kolom) {
+            if ($this->{$kolom} === '') {
+                $this->{$kolom} = null;
+            }
+        }
+
+        $aturan = [
             'nama_pltu' => 'required|string|max:255',
             'jenis_pltu' => ['nullable', Rule::in(['captive', 'non captive'])],
-            'latitude' => 'required|numeric',
-            'longitude' => 'required|numeric',
+            // Koordinat boleh menyusul (PLTU belum muncul di peta), tetapi harus diisi berpasangan
+            'latitude' => 'nullable|required_with:longitude|numeric|between:-90,90',
+            'longitude' => 'nullable|required_with:latitude|numeric|between:-180,180',
             'image' => 'nullable|image|max:2048',
-        ]);
+            'plant_age_years' => 'nullable|integer|min:0|max:300',
+            'reference' => 'nullable|string|max:60000',
+        ];
+        $pesan = [
+            'nama_pltu.required' => 'Nama PLTU wajib diisi.',
+            'nama_pltu.max' => 'Nama PLTU maksimal 255 karakter.',
+            'jenis_pltu.in' => 'Jenis PLTU tidak dikenal.',
+            'latitude.required_with' => 'Titik lokasi belum lengkap. Pilih ulang titiknya di peta.',
+            'longitude.required_with' => 'Titik lokasi belum lengkap. Pilih ulang titiknya di peta.',
+            'latitude.numeric' => 'Titik lokasi tidak valid.',
+            'longitude.numeric' => 'Titik lokasi tidak valid.',
+            'latitude.between' => 'Titik lokasi tidak valid.',
+            'longitude.between' => 'Titik lokasi tidak valid.',
+            'image.image' => 'Berkas gambar harus berupa JPG, PNG, atau WebP.',
+            'image.max' => 'Ukuran gambar maksimal 2 MB.',
+            'plant_age_years.integer' => 'Umur pembangkit harus berupa angka bulat.',
+            'plant_age_years.min' => 'Umur pembangkit tidak boleh negatif.',
+            'plant_age_years.max' => 'Umur pembangkit maksimal 300 tahun.',
+        ];
+        foreach (self::TEKS as $kolom) {
+            $aturan[$kolom] = 'nullable|string|max:255';
+            $pesan["{$kolom}.max"] = 'Isian "' . ucfirst(str_replace('_', ' ', $kolom)) . '" maksimal 255 karakter.';
+        }
+        foreach (self::TAHUN as $kolom => $label) {
+            $aturan[$kolom] = 'nullable|integer|between:1800,2200';
+            $pesan["{$kolom}.integer"] = "{$label} harus berupa tahun, misalnya 2015.";
+            $pesan["{$kolom}.between"] = "{$label} harus berupa tahun, misalnya 2015.";
+        }
+
+        try {
+            $this->validate($aturan, $pesan);
+        } catch (ValidationException $e) {
+            // Pindah ke bagian yang isiannya bermasalah supaya pesannya terlihat
+            $tujuan = in_array(array_key_first($e->errors()), ['latitude', 'longitude'], true) ? 'lokasi' : 'profil';
+            if ($this->activeMenu !== $tujuan) {
+                $tujuan === 'lokasi' ? $this->setMenuLokasi() : $this->activeMenu = 'profil';
+            }
+
+            throw $e;
+        }
 
         $imagePath = $this->oldImage;
 
@@ -277,7 +335,7 @@ class Pageeditcheckpltu extends Component
             'updated_at' => now(),
         ]);
 
-        session()->flash('success', 'Data PLTU berhasil diupdate.');
+        session()->flash('success', 'Profil PLTU berhasil disimpan.');
 
         return redirect()->route('cms.data.check-pltu.detail', [
             'id' => $this->id_pltu,
