@@ -20,7 +20,22 @@ class PageInsertCases extends Component
 
     public function save()
     {
-        $slug = Str::slug($this->title_en);
+        $this->validate([
+            'title_id' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'tanggal' => 'nullable|date',
+            'status' => 'required|in:Y,N',
+        ], [
+            'title_id.required' => 'Judul (Bahasa Indonesia) wajib diisi.',
+            'title_id.max' => 'Judul (Bahasa Indonesia) terlalu panjang.',
+            'title_en.max' => 'Judul (English) terlalu panjang.',
+            'tanggal.date' => 'Tanggal tidak valid.',
+            'tanggal.required' => 'Tanggal wajib diisi.',
+            'status.in' => 'Status tidak valid.',
+        ]);
+
+        // Judul English boleh kosong, jadi slug memakai judul Indonesia sebagai cadangan
+        $slug = Str::slug($this->title_en ?: $this->title_id);
 
         DB::table('cases')->insert([
             'title_id'      => $this->title_id,

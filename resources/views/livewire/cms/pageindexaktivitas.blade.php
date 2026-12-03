@@ -2,7 +2,7 @@
 
     <div class="space-y-4">
         <div class="flex justify-between items-center">
-            <h1 class="text-2xl font-semibold">Activity</h1>
+            <h1 class="text-2xl font-semibold">Agenda</h1>
 
             <a href="{{ route('cms.activity.insert', ['locale' => app()->getLocale()]) }}"
                class="px-4 py-2 border font-medium hover:bg-black hover:text-white transition">

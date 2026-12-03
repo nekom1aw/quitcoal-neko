@@ -31,6 +31,12 @@ class Pageinsertaction extends Component
         }
     }
 
+    // Kolom yang baru diisi/diganti tidak lagi menampilkan pesan galat lamanya
+    public function updated($properti)
+    {
+        $this->resetErrorBag($properti);
+    }
+
     public function store()
     {
         $this->validate([
@@ -43,6 +49,17 @@ class Pageinsertaction extends Component
             'flayer_id' => 'required|image|max:2048',
             'flayer_en' => 'nullable|image|max:2048',
             'status' => 'required|in:Y,N',
+        ], [
+            'judul_id.required' => 'Judul (Bahasa Indonesia) wajib diisi.',
+            'judul_id.max' => 'Judul (Bahasa Indonesia) maksimal 255 karakter.',
+            'judul_en.max' => 'Judul (English) maksimal 255 karakter.',
+            'flayer_id.required' => 'Gambar (ID) wajib diunggah.',
+            'flayer_id.image' => 'Gambar (ID) harus berupa JPG, PNG, GIF, atau WebP.',
+            'flayer_id.max' => 'Ukuran gambar (ID) maksimal 2 MB.',
+            'flayer_en.image' => 'Gambar (EN) harus berupa JPG, PNG, GIF, atau WebP.',
+            'flayer_en.max' => 'Ukuran gambar (EN) maksimal 2 MB.',
+            'status.required' => 'Pilih status aksi.',
+            'status.in' => 'Status tidak valid.',
         ]);
 
         $judulEn = $this->judul_en ?: $this->judul_id;

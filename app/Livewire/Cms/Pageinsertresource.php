@@ -20,10 +20,13 @@ class Pageinsertresource extends Component
     public $file_name_id;
     public $file_name_en;
 
+    // Gambar sampul laporan (opsional)
+    public $sampul;
+
     public function store()
     {
         $this->validate([
-            'title_id' => 'nullable|string|max:255',
+            'title_id' => 'required|string|max:255',
             'title_en' => 'nullable|string|max:255',
             'deskripsi_id' => 'nullable|string',
             'deskripsi_en' => 'nullable|string',
@@ -32,8 +35,20 @@ class Pageinsertresource extends Component
             'file_id' => 'nullable|mimes:pdf|max:10240',
             'file_en' => 'nullable|mimes:pdf|max:10240',
 
+            'sampul' => 'nullable|image|max:2048',
+
             'file_name_id' => 'nullable|string|max:255',
             'file_name_en' => 'nullable|string|max:255',
+        ], [
+            'title_id.required' => 'Judul (Bahasa Indonesia) wajib diisi.',
+            'title_id.max' => 'Judul (Bahasa Indonesia) maksimal 255 karakter.',
+            'title_en.max' => 'Judul (English) maksimal 255 karakter.',
+            'sampul.image' => 'Sampul harus berupa JPG, PNG, GIF, atau WebP.',
+            'sampul.max' => 'Ukuran sampul maksimal 2 MB.',
+            'file_id.mimes' => 'Berkas (ID) harus PDF.',
+            'file_id.max' => 'Ukuran PDF (ID) maksimal 10 MB.',
+            'file_en.mimes' => 'Berkas (EN) harus PDF.',
+            'file_en.max' => 'Ukuran PDF (EN) maksimal 10 MB.',
         ]);
 
         try {
@@ -65,6 +80,7 @@ class Pageinsertresource extends Component
                 'deskripsi_en' => $this->deskripsi_en,
                 'file_id' => $fileIdPath,
                 'file_en' => $fileEnPath,
+                'sampul' => $this->sampul ? $this->sampul->store('resources/sampul', 'public') : null,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);

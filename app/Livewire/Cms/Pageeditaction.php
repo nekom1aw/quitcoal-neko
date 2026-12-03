@@ -45,8 +45,9 @@ class Pageeditaction extends Component
         $this->judul_id = $data->judul_id;
         $this->judul_en = $data->judul_en;
 
-        $this->deskripsi_id = $data->deskripsi_id;
-        $this->deskripsi_en = $data->deskripsi_en;
+        // Ringkasan sekarang kotak teks biasa: tag HTML dari editor lama dibuang saat dimuat
+        $this->deskripsi_id = trim(html_entity_decode(strip_tags((string) $data->deskripsi_id)));
+        $this->deskripsi_en = trim(html_entity_decode(strip_tags((string) $data->deskripsi_en)));
 
         $this->isi_id = $data->isi_id;
         $this->isi_en = $data->isi_en;
@@ -54,6 +55,12 @@ class Pageeditaction extends Component
         $this->status = $data->status; 
     }
 
+
+    // Kolom yang baru diisi/diganti tidak lagi menampilkan pesan galat lamanya
+    public function updated($properti)
+    {
+        $this->resetErrorBag($properti);
+    }
 
     public function update()
     {
@@ -67,6 +74,17 @@ class Pageeditaction extends Component
             'flayer_id' => 'nullable|image|max:2048',
             'flayer_en' => 'nullable|image|max:2048',
             'status' => 'required|in:Y,N',
+        ], [
+            'judul_id.required' => 'Judul (Bahasa Indonesia) wajib diisi.',
+            'judul_id.max' => 'Judul (Bahasa Indonesia) maksimal 255 karakter.',
+            'judul_en.max' => 'Judul (English) maksimal 255 karakter.',
+            'flayer_id.required' => 'Gambar (ID) wajib diunggah.',
+            'flayer_id.image' => 'Gambar (ID) harus berupa JPG, PNG, GIF, atau WebP.',
+            'flayer_id.max' => 'Ukuran gambar (ID) maksimal 2 MB.',
+            'flayer_en.image' => 'Gambar (EN) harus berupa JPG, PNG, GIF, atau WebP.',
+            'flayer_en.max' => 'Ukuran gambar (EN) maksimal 2 MB.',
+            'status.required' => 'Pilih status aksi.',
+            'status.in' => 'Status tidak valid.',
         ]);
 
         $judulEn = $this->judul_en ?: $this->judul_id;

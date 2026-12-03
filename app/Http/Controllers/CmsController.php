@@ -56,6 +56,32 @@ class CmsController extends Controller
         return view("cms.pageeditngopini", compact('id'));
     }
 
+    // Keamanan akun: passkey (login biometrik) milik akun yang sedang login
+    public function keamanan()
+    {
+        $akun = \Illuminate\Support\Facades\DB::table('accounts')->where('id', session('account_id'))->first();
+        $passkey = \Illuminate\Support\Facades\DB::table('account_passkeys')
+            ->where('account_id', session('account_id'))->orderByDesc('id')->get(['id', 'nama', 'created_at', 'last_used_at']);
+
+        return view('cms.page-keamanan', compact('akun', 'passkey'));
+    }
+
+    //Artikel
+    public function artikelIndex()
+    {
+        return view('cms.page-index-artikel');
+    }
+
+    public function artikelInsert()
+    {
+        return view('cms.page-form-artikel');
+    }
+
+    public function artikelEdit($locale, $id)
+    {
+        return view('cms.page-form-artikel', compact('id'));
+    }
+
     //Data & Grafik
     public function grafikIndex()
     {

@@ -17,9 +17,20 @@ class PageInsertRegulation extends Component
 
     public function save()
     {
+        $this->validate([
+            'title_id' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'tanggal' => 'nullable|date',
+        ], [
+            'title_id.required' => 'Nama regulasi (Bahasa Indonesia) wajib diisi.',
+            'title_id.max' => 'Nama regulasi (Bahasa Indonesia) maksimal 255 karakter.',
+            'title_en.max' => 'Nama regulasi (English) maksimal 255 karakter.',
+            'tanggal.date' => 'Tanggal tidak valid.',
+        ]);
+
         DB::table('background')->insert([
-            'title_id' => $this->title_id,
-            'title_en' => $this->title_en,
+            'title_id' => trim($this->title_id),
+            'title_en' => trim((string) $this->title_en) ?: null,
 
             'deskripsi_id' => $this->deskripsi_id,
             'deskripsi_en' => $this->deskripsi_en,
@@ -30,7 +41,7 @@ class PageInsertRegulation extends Component
             'tanggal' => $this->tanggal,
             
 
-            'status' => 'N',
+            'status' => 'Y',
             'type' => 'regulation',
 
             'created_at' => now(),

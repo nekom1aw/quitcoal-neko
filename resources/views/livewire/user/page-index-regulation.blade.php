@@ -4,12 +4,10 @@
 
         <div class="mb-10 border-b pb-10">
 
-            <div class="prose text-2xl font-bold mb-6 max-w-none">
-                {!! app()->getLocale() === 'id'
-                    ? $item->title_id
-                    : $item->title_en
-                !!}
-            </div>
+            {{-- Nama regulasi teks biasa; versi English yang kosong memakai versi Indonesia --}}
+            <h2 class="text-2xl font-bold leading-snug mb-6">
+                {{ trim(html_entity_decode(strip_tags((string) ((app()->getLocale() === 'en' ? $item->title_en : null) ?: $item->title_id)), ENT_QUOTES | ENT_HTML5, 'UTF-8')) }}
+            </h2>
 
             @if(!empty($item->image))
                 <div class="mb-6">
@@ -22,10 +20,7 @@
             @endif
 
             <div class="prose max-w-none leading-snug">
-                {!! app()->getLocale() === 'id'
-                    ? $item->deskripsi_id
-                    : $item->deskripsi_en
-                !!}
+                {!! (app()->getLocale() === 'en' ? $item->deskripsi_en : null) ?: $item->deskripsi_id !!}
             </div>
 
         </div>

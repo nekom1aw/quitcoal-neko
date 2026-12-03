@@ -45,6 +45,20 @@ class PageEditCoalcrowd extends Component
 
     public function save()
     {
+        $this->validate([
+            'title_id' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'tanggal' => 'required|date',
+            'status' => 'required|in:Y,N',
+        ], [
+            'title_id.required' => 'Judul (Bahasa Indonesia) wajib diisi.',
+            'title_id.max' => 'Judul (Bahasa Indonesia) terlalu panjang.',
+            'title_en.max' => 'Judul (English) terlalu panjang.',
+            'tanggal.date' => 'Tanggal tidak valid.',
+            'tanggal.required' => 'Tanggal wajib diisi.',
+            'status.in' => 'Status tidak valid.',
+        ]);
+
         DB::table('background')
             ->where('id', $this->id)
             ->where('type', 'coalcrowd')

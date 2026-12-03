@@ -1,54 +1,47 @@
+{{-- Pagination bersama (publik dan CMS). Butuh $page dan $lastPage; berpindah halaman lewat properti
+     publik `page` di komponen Livewire, jadi tidak bergantung pada method goToPage/nextPage/prevPage.
+     Gaya mengikuti situs: tanpa kotak, halaman aktif bergaris bawah hitam tebal (seperti judul bagian). --}}
 @if ($lastPage > 1)
-<nav class="flex items-center justify-center gap-1">
+    @php
+        // Halaman pertama, terakhir, dan satu di kiri-kanan halaman aktif; sisanya disingkat "…"
+        $nomor = collect(range(1, $lastPage))
+            ->filter(fn ($i) => $i === 1 || $i === $lastPage || abs($i - $page) <= 1)
+            ->values();
+        $en = app()->getLocale() === 'en';
+        $arah = 'text-xs font-semibold uppercase tracking-wider transition';
+        $angka = 'inline-flex h-9 min-w-8 items-center justify-center border-b-[3px] px-1 text-sm transition';
+    @endphp
 
-    @if ($page == 1)
-    <span class="px-3 py-2 text-gray-400">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-            stroke-width="1.5" stroke="currentColor" class="size-4">
-            <path stroke-linecap="round" stroke-linejoin="round"
-                d="m18.75 4.5-7.5 7.5 7.5 7.5m-6-15L5.25 12l7.5 7.5" />
-        </svg>
-    </span>
-    @else
-    <button wire:click="prevPage" class="px-3 py-2 hover:text-blue-600">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-            stroke-width="1.5" stroke="currentColor" class="size-4">
-            <path stroke-linecap="round" stroke-linejoin="round"
-                d="m18.75 4.5-7.5 7.5 7.5 7.5m-6-15L5.25 12l7.5 7.5" />
-        </svg>
-    </button>
-    @endif
-
-    @for ($i = max(1, $page - 2); $i <= min($lastPage, $page + 2); $i++)
-        @if ($i==$page)
-        <span class="px-3 py-1 border border-gray-400 rounded-full text-sm">
-        {{ $i }}
-        </span>
+    <nav class="flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-2" aria-label="Pagination">
+        @if ($page > 1)
+            <button type="button" wire:click="$set('page', {{ $page - 1 }})" class="{{ $arah }} text-black hover:underline underline-offset-4">
+                ← {{ $en ? 'Previous' : 'Sebelumnya' }}
+            </button>
         @else
-        <button wire:click="goToPage({{ $i }})"
-            class="px-3 py-1 rounded-full hover:bg-gray-100 text-sm">
-            {{ $i }}
-        </button>
+            <span class="{{ $arah }} text-black/25" aria-hidden="true">← {{ $en ? 'Previous' : 'Sebelumnya' }}</span>
         @endif
-        @endfor
+
+        <div class="flex items-center gap-1">
+            @foreach ($nomor as $k => $i)
+                @if ($k > 0 && $i - $nomor[$k - 1] > 1)
+                    <span class="px-1 text-sm text-black/40" aria-hidden="true">…</span>
+                @endif
+
+                @if ($i == $page)
+                    <span class="{{ $angka }} border-black font-bold text-black" aria-current="page">{{ $i }}</span>
+                @else
+                    <button type="button" wire:click="$set('page', {{ $i }})" aria-label="{{ $en ? 'Page' : 'Halaman' }} {{ $i }}"
+                        class="{{ $angka }} border-transparent text-black/50 hover:border-black/30 hover:text-black">{{ $i }}</button>
+                @endif
+            @endforeach
+        </div>
 
         @if ($page < $lastPage)
-            <button wire:click="nextPage" class="px-3 py-2 hover:text-blue-600">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                stroke-width="1.5" stroke="currentColor" class="size-4">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                    d="m5.25 4.5 7.5 7.5-7.5 7.5m6-15 7.5 7.5-7.5 7.5" />
-            </svg>
+            <button type="button" wire:click="$set('page', {{ $page + 1 }})" class="{{ $arah }} text-black hover:underline underline-offset-4">
+                {{ $en ? 'Next' : 'Berikutnya' }} →
             </button>
-            @else
-            <span class="px-3 py-2 text-gray-400">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                    stroke-width="1.5" stroke="currentColor" class="size-4">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="m5.25 4.5 7.5 7.5-7.5 7.5m6-15 7.5 7.5-7.5 7.5" />
-                </svg>
-            </span>
-            @endif
-
-</nav>
+        @else
+            <span class="{{ $arah }} text-black/25" aria-hidden="true">{{ $en ? 'Next' : 'Berikutnya' }} →</span>
+        @endif
+    </nav>
 @endif

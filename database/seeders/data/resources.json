@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "title_id": "Curang di Lubang Tambang: Kerentanan Korupsi Jaminan Reklamasi dan Pascatambang",
+        "title_en": "Curang di Lubang Tambang: Kerentanan Korupsi Jaminan Reklamasi dan Pascatambang",
+        "deskripsi_id": "<p>Laporan ini memetakan kerentanan korupsi dalam kebijakan penempatan dana jaminan reklamasi dan pascatambang, dengan memperhatikan faktor-faktor yang memungkinkan terjadinya korupsi dalam berbagai ketentuan dan peraturan perundangan. Analisis dilakukan dengan memeriksa peluang korupsi terhadap alur bisnis proses jaminan reklamasi mulai dari perencanaan, proses penempatan dana jaminan, pelaksanaan reklamasi dan pascatambang, hingga pencairan dana.</p>",
+        "deskripsi_en": null,
+        "file_id": "resources/curang-di-lubang-tambang-kerentanan-korupsi-jaminan-reklamasi-dan-pascatambang.pdf",
+        "file_en": "resources/curang-di-lubang-tambang-kerentanan-korupsi-jaminan-reklamasi-dan-pascatambang.pdf",
+        "sampul": "resources/sampul/curang-di-lubang-tambang.jpg",
+        "created_at": "2026-12-02 13:45:08",
+        "updated_at": "2026-12-02 14:25:52"
+    },
+    {
+        "id": 2,
+        "title_id": "Bank Dan Investor Bakar Uang Di Energi Kotor",
+        "title_en": "Bank Dan Investor Bakar Uang Di Energi Kotor",
+        "deskripsi_id": "<p>Banyak negara, termasuk Indonesia, menyatakan akan beralih menggunakan energi terbarukan. Namun dalam kurun waktu 3 tahun terakhir, 2017-2019, pembiayaan untuk rencana pembangunan pembangkit listrik tenaga uap (PLTU) batu bara secara global, ternyata terus meningkat. Terdapat dana sebesar Rp 10.477 triliun digelontorkan untuk pembangunan PLTU secara global. Hampir setengahnya berada di Asia.</p>",
+        "deskripsi_en": null,
+        "file_id": "resources/bank-dan-investor-bakar-uang-di-energi-kotor.pdf",
+        "file_en": "resources/bank-dan-investor-bakar-uang-di-energi-kotor.pdf",
+        "sampul": "resources/sampul/bank-dan-investor.jpg",
+        "created_at": "2026-12-02 13:45:08",
+        "updated_at": "2026-12-02 13:45:08"
+    },
+    {
+        "id": 3,
+        "title_id": "COALRUPTION: Elite Politik dalam Pusaran Bisnis Batu bara",
+        "title_en": "COALRUPTION: Elite Politik dalam Pusaran Bisnis Batu bara",
+        "deskripsi_id": "<p>Meskipun Joko Widodo telah menyatakan secara terbuka bahwa “tanpa pengelolaan yang benar, cadangan batubara Indonesia hanya dapat bertahan selama 83 tahun ke depan” dan “kita harus menuntut penggunaan sumber daya secara bertanggung jawab”, aksi politik dan kebijakannya tidak menunjukkan adanya perubahan dari sikap business as usual. Korupsi politik dalam pertambangan batubara sangat luas dan dampaknya terhadap komunitas, lingkungan dan perekonomian sepatutnya menimbulkan kekhawatiran. Namun, tidak akan ada perubahan yang signifikan jika lembaga pemerintah antikorupsi, seperti KPK dan Ombudsman, LSM antikorupsi serta masa media tidak bekerja sama untuk mengungkapkan dan mengambil tindakan melawan korupsi dalam bisnis pertambangan batubara.</p>",
+        "deskripsi_en": null,
+        "file_id": "resources/coalruption-elite-politik-dalam-pusaran-bisnis-batu-bara.pdf",
+        "file_en": "resources/coalruption-elite-politik-dalam-pusaran-bisnis-batu-bara.pdf",
+        "sampul": "resources/sampul/coalruption.jpg",
+        "created_at": "2026-12-02 13:45:09",
+        "updated_at": "2026-12-02 13:45:09"
+    }
+]

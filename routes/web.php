@@ -9,9 +9,13 @@ use App\Http\Middleware\Auth as MustLogin;
 use App\Http\Middleware\cmslogin;
 use App\Http\Controllers\PltuServiceController;
 use App\Http\Controllers\GrafikController;
+use App\Http\Controllers\PasskeyController;
 
 
 Route::get('/pltu/login', [CmsController::class, 'login'])->name('login');
+// Login biometrik (passkey/WebAuthn): minta tantangan, lalu kirim tanda tangan perangkat
+Route::post('/pltu/passkey/opsi', [PasskeyController::class, 'opsiMasuk'])->middleware('throttle:30,1')->name('passkey.opsi');
+Route::post('/pltu/passkey/masuk', [PasskeyController::class, 'masuk'])->middleware('throttle:30,1')->name('passkey.masuk');
 
 
 Route::get('/get-data', [PltuServiceController::class, 'getMarker']);
@@ -88,6 +92,14 @@ Route::middleware(LanguageMiddleware::class)
         Route::get('/about', [UserController::class, 'About'])
             ->name('about');
 
+        // ngopini
+        Route::get('/ngopini', [UserController::class, 'ngopiniIndex'])->name('ngopini.index');
+        Route::get('/ngopini/{slug}', [UserController::class, 'ngopiniDetail'])->name('ngopini.detail');
+
+        // artikel
+        Route::get('/artikel', [UserController::class, 'artikelIndex'])->name('artikel.index');
+        Route::get('/artikel/{slug}', [UserController::class, 'artikelDetail'])->name('artikel.detail');
+
         // aktivitas
         Route::get('/activity', [UserController::class, 'activityIndex'])
             ->name('activity.index');
@@ -135,6 +147,9 @@ Route::middleware(LanguageMiddleware::class)
         // Data -> Check PLTU
         Route::get('data/resource', [UserController::class, 'resourceIndex'])
             ->name('data.resource.index');
+        // Pembaca PDF berbentuk buku (dFlip)
+        Route::get('data/resource/{id}/baca', [UserController::class, 'resourceBaca'])
+            ->whereNumber('id')->name('data.resource.baca');
 
         // Data -> Check PLTU
         Route::get('data/check-pltu', [UserController::class, 'checkpltuIndex'])
@@ -199,6 +214,17 @@ Route::middleware(LanguageMiddleware::class)
         // About
         Route::get('/about', [CmsController::class, 'About'])
             ->name('about');
+
+        // Keamanan akun: daftar/hapus passkey untuk login biometrik
+        Route::get('/keamanan', [CmsController::class, 'keamanan'])->name('keamanan');
+        Route::post('/passkey/opsi', [PasskeyController::class, 'opsiDaftar'])->name('passkey.opsi');
+        Route::post('/passkey', [PasskeyController::class, 'daftar'])->name('passkey.daftar');
+        Route::delete('/passkey/{id}', [PasskeyController::class, 'hapus'])->whereNumber('id')->name('passkey.hapus');
+
+        // Artikel
+        Route::get('/artikel', [CmsController::class, 'artikelIndex'])->name('artikel.index');
+        Route::get('/artikel/insert', [CmsController::class, 'artikelInsert'])->name('artikel.insert');
+        Route::get('/artikel/edit/{id}', [CmsController::class, 'artikelEdit'])->whereNumber('id')->name('artikel.edit');
 
         // Background
         // Backgorund -> Coalcrowd

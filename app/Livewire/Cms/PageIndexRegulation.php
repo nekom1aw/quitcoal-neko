@@ -42,6 +42,13 @@ class PageIndexRegulation extends Component
         $this->goToPage($this->page + 1);
     }
 
+    public function delete($id)
+    {
+        if (DB::table('background')->where('type', $this->type)->where('id', $id)->delete()) {
+            $this->dispatch('kabar', pesan: 'Regulasi dihapus.');
+        }
+    }
+
     public function getDescriptionPreviewProperty()
     {
         return function ($item) {
@@ -78,15 +85,22 @@ class PageIndexRegulation extends Component
             });
 
         $this->total = $query->count();
+        // Setelah menghapus, halaman aktif bisa melewati halaman terakhir
+        $this->page = max(1, min($this->page, $this->lastPage()));
 
+        // Urutan sama dengan halaman publik: yang terakhir ditambahkan di atas
         $coalcrowds = $query
-            ->orderByDesc('created_at')
+            ->orderByDesc('id')
             ->offset(($this->page - 1) * $this->perPage)
             ->limit($this->perPage)
             ->get();
 
         return view('livewire.cms.page-index-regulation', [
             'regulations' => $coalcrowds,
+            'total' => $this->total,
+            'jumlahSemua' => DB::table('background')->where('type', $this->type)->count(),
+            'awal' => $this->total ? ($this->page - 1) * $this->perPage + 1 : 0,
+            'akhir' => min($this->total, $this->page * $this->perPage),
             'page' => $this->page,
             'lastPage' => $this->lastPage(),
         ]);

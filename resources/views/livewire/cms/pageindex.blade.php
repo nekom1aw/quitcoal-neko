@@ -1,155 +1,89 @@
-<div style="padding:20px; background:#f6f6f6; min-height:100vh;">
+@php
+    $kartu = 'rounded-xl border border-gray-200 bg-white shadow-sm';
+    $jam = (int) now('Asia/Jakarta')->format('G');
+    $salam = $jam < 11 ? 'Selamat pagi' : ($jam < 15 ? 'Selamat siang' : ($jam < 19 ? 'Selamat sore' : 'Selamat malam'));
+@endphp
 
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+<div class="mx-auto max-w-6xl py-12">
+
+    <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-            <h2 style="margin:0; font-size:22px; font-weight:bold; color:#111;">
-                Dashboard CMS
-            </h2>
-            <p style="margin:4px 0 0 0; font-size:13px; color:#666;">
-                Ringkasan data dan aktivitas sistem
-            </p>
+            <h1 class="text-2xl font-semibold text-gray-900">{{ $salam }}{{ $akun ? ', ' . $akun->nama : '' }}</h1>
+            <p class="mt-1 text-sm text-gray-500">Ringkasan isi situs QuitCoal per {{ now('Asia/Jakarta')->locale('id')->translatedFormat('l, j F Y') }}.</p>
         </div>
-
-        <div style="display:flex; gap:8px;">
-            <input type="text" placeholder="Cari..."
-                style="padding:10px; width:260px; border:1px solid #ccc; outline:none; background:white;">
-            <button
-                style="padding:10px 14px; border:1px solid #111; background:#111; color:white; cursor:pointer;">
-                Search
-            </button>
-        </div>
+        <a href="{{ url(app()->getLocale()) }}" target="_blank"
+            class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-xs hover:bg-gray-50">
+            <x-cms.ikon nama="tautan" /> Lihat situs
+        </a>
     </div>
 
-    <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-bottom:20px;">
-        <div style="border:1px solid #ddd; background:white; padding:15px;">
-            <div style="font-size:12px; color:#777;">Total PLTU</div>
-            <div style="font-size:26px; font-weight:bold; margin-top:6px;">32</div>
-        </div>
-
-        <div style="border:1px solid #ddd; background:white; padding:15px;">
-            <div style="font-size:12px; color:#777;">Total Provinsi</div>
-            <div style="font-size:26px; font-weight:bold; margin-top:6px;">38</div>
-        </div>
-
-        <div style="border:1px solid #ddd; background:white; padding:15px;">
-            <div style="font-size:12px; color:#777;">Total Kota/Kab</div>
-            <div style="font-size:26px; font-weight:bold; margin-top:6px;">514</div>
-        </div>
-
-        <div style="border:1px solid #ddd; background:white; padding:15px;">
-            <div style="font-size:12px; color:#777;">Total Desa</div>
-            <div style="font-size:26px; font-weight:bold; margin-top:6px;">83.000</div>
-        </div>
+    {{-- Jumlah konten --}}
+    <div class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        @foreach ($ringkasan as $r)
+            <a href="{{ $r['url'] }}" class="{{ $kartu }} group p-5 transition hover:border-green-500 hover:shadow-md">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-gray-600 group-hover:text-green-700">{{ $r['nama'] }}</span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-green-50 text-green-600">
+                        <x-cms.ikon :nama="$r['ikon']" class="h-4 w-4" />
+                    </span>
+                </div>
+                <div class="mt-3 text-3xl font-semibold tabular-nums text-gray-900">{{ number_format($r['jumlah'], 0, ',', '.') }}</div>
+                <div class="mt-1 text-xs text-gray-500">{{ $r['ket'] }}</div>
+            </a>
+        @endforeach
     </div>
 
-    <div style="display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-bottom:20px;">
+    <div class="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
 
-        <div style="border:1px solid #ddd; background:white; padding:15px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <h3 style="margin:0; font-size:16px; font-weight:bold;">Statistik Data</h3>
-                <select style="padding:8px; border:1px solid #ccc; background:white;">
-                    <option value="7">7 Hari</option>
-                    <option value="30">30 Hari</option>
-                    <option value="365">1 Tahun</option>
-                </select>
+        {{-- Terakhir diubah --}}
+        <div class="{{ $kartu }}">
+            <div class="border-b border-gray-100 px-5 py-4">
+                <h2 class="text-sm font-semibold text-gray-900">Terakhir diubah</h2>
+            </div>
+            @forelse ($terbaru as $t)
+                <a href="{{ $t['url'] }}" class="flex items-center gap-4 border-b border-gray-100 px-5 py-3 last:border-b-0 hover:bg-gray-50">
+                    <span class="w-24 shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-center text-[11px] font-medium text-gray-600">{{ $t['jenis'] }}</span>
+                    <span class="min-w-0 flex-1 truncate text-sm font-medium text-gray-900">{{ $t['judul'] }}</span>
+                    <span class="shrink-0 text-xs text-gray-400" title="{{ $t['tanggal'] }}">{{ $t['kapan'] }}</span>
+                </a>
+            @empty
+                <p class="px-5 py-10 text-center text-sm text-gray-500">Belum ada konten.</p>
+            @endforelse
+        </div>
+
+        <div class="space-y-6">
+            {{-- Perlu perhatian --}}
+            <div class="{{ $kartu }} p-5">
+                <h2 class="text-sm font-semibold text-gray-900">Perlu perhatian</h2>
+                @if ($perhatian)
+                    <ul class="mt-3 space-y-1">
+                        @foreach ($perhatian as $p)
+                            <li>
+                                <a href="{{ $p['url'] }}" class="-mx-2 flex items-start gap-3 rounded-lg px-2 py-2 text-sm text-gray-700 hover:bg-amber-50">
+                                    <span class="mt-0.5 min-w-7 rounded-full bg-amber-100 px-1.5 py-0.5 text-center text-[11px] font-semibold tabular-nums text-amber-800">{{ $p['jumlah'] }}</span>
+                                    <span class="leading-snug">{{ $p['teks'] }}</span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                @else
+                    <p class="mt-3 flex items-center gap-2 text-sm text-green-700">
+                        <x-cms.ikon nama="centang" /> Tidak ada yang perlu ditindaklanjuti.
+                    </p>
+                @endif
             </div>
 
-            <div style="height:240px; border:1px dashed #aaa; display:flex; align-items:center; justify-content:center;">
-                <span style="font-size:13px; color:#777;">Chart Placeholder</span>
+            {{-- Pintasan --}}
+            <div class="{{ $kartu }} p-5">
+                <h2 class="text-sm font-semibold text-gray-900">Pintasan</h2>
+                <div class="mt-3 grid gap-2">
+                    @foreach ($pintasan as [$teks, $url])
+                        <a href="{{ $url }}" class="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-700 hover:border-green-500 hover:text-green-700">
+                            <x-cms.ikon nama="tambah" class="h-4 w-4 text-green-600" /> {{ $teks }}
+                        </a>
+                    @endforeach
+                </div>
             </div>
         </div>
-
-        <div style="border:1px solid #ddd; background:white; padding:15px;">
-            <h3 style="margin:0 0 12px 0; font-size:16px; font-weight:bold;">Info Sistem</h3>
-
-            <table style="width:100%; border-collapse:collapse; font-size:13px;">
-                <tr>
-                    <td style="padding:8px 0; color:#666;">Versi CMS</td>
-                    <td style="padding:8px 0; font-weight:bold;">1.0</td>
-                </tr>
-                <tr>
-                    <td style="padding:8px 0; color:#666;">Framework</td>
-                    <td style="padding:8px 0; font-weight:bold;">Laravel + Livewire</td>
-                </tr>
-                <tr>
-                    <td style="padding:8px 0; color:#666;">Database</td>
-                    <td style="padding:8px 0; font-weight:bold;">MySQL / PostgreSQL</td>
-                </tr>
-                <tr>
-                    <td style="padding:8px 0; color:#666;">Status</td>
-                    <td style="padding:8px 0; font-weight:bold; color:green;">Online</td>
-                </tr>
-            </table>
-        </div>
-
     </div>
-
-    <div style="border:1px solid #ddd; background:white; padding:15px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h3 style="margin:0; font-size:16px; font-weight:bold;">Data Terbaru</h3>
-            <button style="padding:10px 14px; border:1px solid #111; background:white; cursor:pointer;">
-                + Tambah Data
-            </button>
-        </div>
-
-        <table style="width:100%; border-collapse:collapse; font-size:13px;">
-            <thead>
-                <tr style="background:#f3f3f3;">
-                    <th style="border:1px solid #ddd; padding:10px; text-align:left;">ID</th>
-                    <th style="border:1px solid #ddd; padding:10px; text-align:left;">Nama</th>
-                    <th style="border:1px solid #ddd; padding:10px; text-align:left;">Kategori</th>
-                    <th style="border:1px solid #ddd; padding:10px; text-align:left;">Tanggal</th>
-                    <th style="border:1px solid #ddd; padding:10px; text-align:left;">Aksi</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr>
-                    <td style="border:1px solid #ddd; padding:10px;">1</td>
-                    <td style="border:1px solid #ddd; padding:10px;">PLTU Suralaya</td>
-                    <td style="border:1px solid #ddd; padding:10px;">PLTU</td>
-                    <td style="border:1px solid #ddd; padding:10px;">2026-02-14</td>
-                    <td style="border:1px solid #ddd; padding:10px;">
-                        <button style="padding:6px 10px; border:1px solid #111; background:white; cursor:pointer;">
-                            Detail
-                        </button>
-                        <button style="padding:6px 10px; border:1px solid red; background:white; cursor:pointer; color:red;">
-                            Hapus
-                        </button>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td style="border:1px solid #ddd; padding:10px;">2</td>
-                    <td style="border:1px solid #ddd; padding:10px;">PLTU Paiton</td>
-                    <td style="border:1px solid #ddd; padding:10px;">PLTU</td>
-                    <td style="border:1px solid #ddd; padding:10px;">2026-02-13</td>
-                    <td style="border:1px solid #ddd; padding:10px;">
-                        <button style="padding:6px 10px; border:1px solid #111; background:white; cursor:pointer;">
-                            Detail
-                        </button>
-                        <button style="padding:6px 10px; border:1px solid red; background:white; cursor:pointer; color:red;">
-                            Hapus
-                        </button>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td style="border:1px solid #ddd; padding:10px;">3</td>
-                    <td style="border:1px solid #ddd; padding:10px;">PLTU Tanjung Jati</td>
-                    <td style="border:1px solid #ddd; padding:10px;">PLTU</td>
-                    <td style="border:1px solid #ddd; padding:10px;">2026-02-12</td>
-                    <td style="border:1px solid #ddd; padding:10px;">
-                        <button style="padding:6px 10px; border:1px solid #111; background:white; cursor:pointer;">
-                            Detail
-                        </button>
-                        <button style="padding:6px 10px; border:1px solid red; background:white; cursor:pointer; color:red;">
-                            Hapus
-                        </button>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
 </div>

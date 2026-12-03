@@ -41,6 +41,15 @@ class Pageinsertngopini extends Component
             'isi_en' => 'nullable|string',
             'flayer_id' => 'required|image|max:2048',
             'flayer_en' => 'nullable|image|max:2048',
+        ], [
+            'judul_id.required' => 'Judul (Bahasa Indonesia) wajib diisi.',
+            'judul_id.max' => 'Judul (Bahasa Indonesia) maksimal 255 karakter.',
+            'judul_en.max' => 'Judul (English) maksimal 255 karakter.',
+            'flayer_id.required' => 'Flyer (ID) wajib diunggah.',
+            'flayer_id.image' => 'Flyer (ID) harus berupa JPG, PNG, GIF, atau WebP.',
+            'flayer_id.max' => 'Ukuran flyer (ID) maksimal 2 MB.',
+            'flayer_en.image' => 'Flyer (EN) harus berupa JPG, PNG, GIF, atau WebP.',
+            'flayer_en.max' => 'Ukuran flyer (EN) maksimal 2 MB.',
         ]);
 
         $judulEn = $this->judul_en ?: $this->judul_id;

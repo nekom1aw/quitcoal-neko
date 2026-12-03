@@ -35,13 +35,14 @@ class Pageindexaction extends Component
 
     public function render()
     {
-        $locale = app()->getLocale();
+        // Kolom English yang kosong memakai versi Indonesia
+        $en = app()->getLocale() === 'en';
+        $pilih = fn (string $kolom) => $en
+            ? "coalesce(nullif({$kolom}_en, ''), {$kolom}_id)"
+            : "{$kolom}_id";
 
-        $judulField = $locale == 'en' ? 'judul_en' : 'judul_id';
-        $descField  = $locale == 'en' ? 'deskripsi_en' : 'deskripsi_id';
-        $flyerField = $locale == 'en' ? 'flayer_en' : 'flayer_id';
-
-        $query = DB::table('action');
+        // Hanya aksi berstatus terbit (Y)
+        $query = DB::table('action')->where('status', 'Y');
 
         $this->total = $query->count();
 
@@ -49,14 +50,23 @@ class Pageindexaction extends Component
             ->select(
                 'id',
                 'slug',
-                DB::raw("$judulField as judul"),
-                DB::raw("$descField as deskripsi"),
-                DB::raw("$flyerField as flyer")
+                'created_at',
+                DB::raw($pilih('judul') . ' as judul'),
+                DB::raw($pilih('deskripsi') . ' as deskripsi'),
+                DB::raw($pilih('flayer') . ' as flyer')
             )
             ->orderBy('id', 'desc')
             ->offset(($this->page - 1) * $this->perPage)
             ->limit($this->perPage)
-            ->get();
+            ->get()
+            ->map(function ($item) {
+                $item->tanggal = \Illuminate\Support\Carbon::parse($item->created_at)->locale(app()->getLocale())->translatedFormat('j F Y');
+                // Ringkasan tanpa tag; tanggal di awal kalimat dibuang karena sudah tampil sebagai label
+                $teks = trim(html_entity_decode(strip_tags((string) $item->deskripsi)));
+                $item->ringkasan = preg_replace('/^\d{1,2}\s+\p{L}+\s+\d{4}\s*/u', '', $teks);
+
+                return $item;
+            });
 
         return view('livewire.user.pageindexaction', [
             'actions' => $actions,

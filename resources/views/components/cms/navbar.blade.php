@@ -26,7 +26,8 @@
         ]],
         ['Data & Grafik', 'cms.grafik.index'],
         ['Account', 'cms.account.index'],
-        ['Activity', 'cms.activity.index'],
+        ['Agenda', 'cms.activity.index'],
+        ['Artikel', 'cms.artikel.index'],
         ['Ngopini', 'cms.ngopini.index'],
     ];
 
@@ -41,10 +42,11 @@
 @endphp
 
 <nav class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200" x-data="{ mobileOpen: false }">
-    <div class="container mx-auto px-6 h-16 flex items-center gap-6">
+    <div class="container mx-auto px-6 h-16 flex items-center gap-3">
 
         <a href="{{ route('cms.index') }}" class="flex items-center gap-2 shrink-0">
-            <span class="w-8 h-8 rounded-lg bg-green-600 text-white grid place-items-center text-sm font-semibold">QC</span>
+            <img src="{{ asset('img/logos/logo.png') }}" alt="Auriga" class="h-8 w-auto">
+            <span class="h-6 w-px bg-gray-200" aria-hidden="true"></span>
             <span class="font-semibold text-gray-900">QuitCoal</span>
             <span class="text-[11px] font-medium uppercase tracking-wide px-1.5 py-0.5 rounded bg-gray-100 text-gray-500">CMS</span>
         </a>
@@ -55,7 +57,7 @@
                 @if (is_array($tujuan))
                     <li class="relative" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false">
                         <button type="button" @click="open = !open"
-                            class="px-3 py-2 rounded-md flex items-center gap-1 transition-colors {{ $aktif($tujuan) ? 'bg-green-50 text-green-700 font-medium' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' }}">
+                            class="px-2 py-2 rounded-md flex items-center gap-1 transition-colors {{ $aktif($tujuan) ? 'bg-green-50 text-green-700 font-medium' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' }}">
                             {{ $label }}
                             <svg class="w-4 h-4 transition-transform" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -75,7 +77,7 @@
                 @else
                     <li>
                         <a href="{{ route($tujuan) }}"
-                            class="block px-3 py-2 rounded-md transition-colors {{ $aktif($tujuan) ? 'bg-green-50 text-green-700 font-medium' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' }}">
+                            class="block px-2 py-2 rounded-md transition-colors {{ $aktif($tujuan) ? 'bg-green-50 text-green-700 font-medium' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' }}">
                             {{ $label }}
                         </a>
                     </li>
@@ -111,6 +113,9 @@
                         </div>
                     @endif
 
+                    <a href="{{ route('cms.keamanan', ['locale' => app()->getLocale()]) }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50">
+                        Keamanan & login biometrik
+                    </a>
                     <a href="{{ url(app()->getLocale()) }}" target="_blank" class="block px-4 py-2 text-gray-700 hover:bg-gray-50">
                         Lihat situs
                     </a>

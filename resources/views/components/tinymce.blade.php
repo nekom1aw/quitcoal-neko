@@ -1,4 +1,4 @@
-@props(['id', 'model'])
+@props(['id', 'model', 'tinggi' => null])
 
     <div wire:ignore x-data x-init="
         const editorId = '{{ $id }}';
@@ -9,6 +9,7 @@
 
         tinymce.init({
     selector: '#' + editorId,
+    height: {{ (int) ($tinggi ?: 400) }},
                                 plugins: 'advlist anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount code fullscreen insertdatetime help preview',
                                 toolbar: 'undo redo | styles | addImage | addVideo | addGrafik | addBorderMerah | addSlider | bold italic underline strikethrough forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image media table | code removeformat | fullscreen preview',
                                 extended_valid_elements: 'iframe[src|width|height|frameborder|allowfullscreen|style|class|loading|referrerpolicy]',

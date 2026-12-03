@@ -65,6 +65,13 @@ class Pageeditaktivitas extends Component
             'title_id' => 'required|string|max:255',
             'status'   => 'required|in:Y,N',
             'image'    => 'nullable|image|max:2048',
+        ], [
+            'title_id.required' => 'Judul (Bahasa Indonesia) wajib diisi.',
+            'title_id.max' => 'Judul (Bahasa Indonesia) maksimal 255 karakter.',
+            'status.required' => 'Pilih status.',
+            'status.in' => 'Status tidak valid.',
+            'image.image' => 'Gambar harus berupa JPG, PNG, GIF, atau WebP.',
+            'image.max' => 'Ukuran gambar maksimal 2 MB.',
         ]);
 
         $imagePath = $this->oldImage;

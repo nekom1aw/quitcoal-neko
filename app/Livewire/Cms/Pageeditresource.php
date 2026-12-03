@@ -25,6 +25,10 @@ class Pageeditresource extends Component
     public $file_name_id;
     public $file_name_en;
 
+    // Gambar sampul laporan (opsional)
+    public $sampul;
+    public $old_sampul;
+
     public function mount($id)
     {
         $this->id = $id;
@@ -42,12 +46,13 @@ class Pageeditresource extends Component
 
         $this->old_file_id = $data->file_id;
         $this->old_file_en = $data->file_en;
+        $this->old_sampul = $data->sampul;
     }
 
     public function update()
     {
         $this->validate([
-            'title_id' => 'nullable|string|max:255',
+            'title_id' => 'required|string|max:255',
             'title_en' => 'nullable|string|max:255',
             'deskripsi_id' => 'nullable|string',
             'deskripsi_en' => 'nullable|string',
@@ -55,8 +60,20 @@ class Pageeditresource extends Component
             'file_id' => 'nullable|file|mimes:pdf|max:10240',
             'file_en' => 'nullable|file|mimes:pdf|max:10240',
 
+            'sampul' => 'nullable|image|max:2048',
+
             'file_name_id' => 'nullable|string|max:255',
             'file_name_en' => 'nullable|string|max:255',
+        ], [
+            'title_id.required' => 'Judul (Bahasa Indonesia) wajib diisi.',
+            'title_id.max' => 'Judul (Bahasa Indonesia) maksimal 255 karakter.',
+            'title_en.max' => 'Judul (English) maksimal 255 karakter.',
+            'sampul.image' => 'Sampul harus berupa JPG, PNG, GIF, atau WebP.',
+            'sampul.max' => 'Ukuran sampul maksimal 2 MB.',
+            'file_id.mimes' => 'Berkas (ID) harus PDF.',
+            'file_id.max' => 'Ukuran PDF (ID) maksimal 10 MB.',
+            'file_en.mimes' => 'Berkas (EN) harus PDF.',
+            'file_en.max' => 'Ukuran PDF (EN) maksimal 10 MB.',
         ]);
 
         $fileIdPath = $this->old_file_id;
@@ -87,6 +104,7 @@ class Pageeditresource extends Component
             'deskripsi_en' => $this->deskripsi_en,
             'file_id' => $fileIdPath,
             'file_en' => $fileEnPath,
+            'sampul' => $this->sampul ? $this->sampul->store('resources/sampul', 'public') : $this->old_sampul,
             'updated_at' => now(),
         ]);
 

@@ -6,7 +6,7 @@
             <div class="border border-gray-200 p-6 bg-white text-center">
                 <div class="text-gray-500 text-xs mb-2">Daftar PLTU</div>
                 <div class="text-gray-900 font-semibold text-xl">
-                    128
+                    {{ number_format($ringkasan['jumlah'], 0, ',', '.') }}
                 </div>
             </div>
  
@@ -14,7 +14,7 @@
             <div class="border border-gray-200 p-6 bg-white text-center">
                 <div class="text-gray-500 text-xs mb-2">Provinsi</div>
                 <div class="text-gray-900 font-semibold text-xl">
-                    23
+                    {{ $ringkasan['provinsi'] ?: '–' }}
                 </div>
             </div>
 
@@ -22,7 +22,7 @@
             <div class="border border-gray-200 p-6 bg-white text-center">
                 <div class="text-gray-500 text-xs mb-2">Total Kapasitas</div>
                 <div class="text-gray-900 font-semibold text-xl">
-                    45.320 MW
+                    {{ $ringkasan['kapasitas'] ?? '–' }}
                 </div>
             </div>
 
@@ -30,7 +30,7 @@
             <div class="border border-gray-200 p-6 bg-white text-center">
                 <div class="text-gray-500 text-xs mb-2">Jumlah Investasi</div>
                 <div class="text-gray-900 font-semibold text-xl">
-                    Rp 320 T
+                    {{ $ringkasan['investasi'] ?? '–' }}
                 </div>
             </div>
 

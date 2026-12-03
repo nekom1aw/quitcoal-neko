@@ -35,7 +35,12 @@ class PageProfilPltuIndex extends Component
         }
 
         $this->namaPltu = $this->pltu->nama_pltu ?? '-';
-        $this->heroImage = $this->pltu->image ?: $this->heroImage;
+        // CMS menyimpan gambar sebagai path di disk public (pltu/xxx.png); URL penuh dipakai apa adanya
+        if (!empty($this->pltu->image)) {
+            $this->heroImage = preg_match('#^(https?:)?//|^/#', $this->pltu->image)
+                ? $this->pltu->image
+                : asset('storage/' . $this->pltu->image);
+        }
         $this->overviewText = $this->localizedContent($this->pltu->overview_id ?? null, $this->pltu->overview_en ?? null);
         $this->corporateText = $this->localizedContent($this->pltu->corporate_id ?? null, $this->pltu->corporate_en ?? null);
         $this->environmentText = $this->localizedContent($this->pltu->environment_id ?? null, $this->pltu->environment_en ?? null);

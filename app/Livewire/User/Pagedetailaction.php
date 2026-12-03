@@ -21,21 +21,17 @@ class Pagedetailaction extends Component
         if (!$data)
             abort(404);
 
-        if ($locale == 'en') {
-            $this->item = [
-                'title' => $data->judul_en ?? '-',
-                'description' => $data->deskripsi_en ?? '-',
-                'content' => $data->isi_en ?? '-',
-                'flyer' => $data->flayer_en,
-            ];
-        } else {
-            $this->item = [
-                'title' => $data->judul_id ?? '-',
-                'description' => $data->deskripsi_id ?? '-',
-                'content' => $data->isi_id ?? '-',
-                'flyer' => $data->flayer_id,
-            ];
-        }
+        // Kolom English yang kosong memakai versi Indonesia
+        $en = $locale == 'en';
+        $isiEn = $en ? (string) ($data->isi_en ?? '') : '';
+
+        $this->item = [
+            'title' => ($en ? $data->judul_en : null) ?: ($data->judul_id ?? '-'),
+            'description' => ($en ? $data->deskripsi_en : null) ?: ($data->deskripsi_id ?? '-'),
+            'content' => trim(strip_tags($isiEn, '<img><iframe><video>')) !== '' ? $isiEn : ($data->isi_id ?? '-'),
+            'flyer' => ($en ? $data->flayer_en : null) ?: $data->flayer_id,
+            'tanggal' => \Illuminate\Support\Carbon::parse($data->created_at)->locale($locale)->translatedFormat('j F Y'),
+        ];
     }
 
     public function render()

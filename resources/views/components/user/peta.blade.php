@@ -167,7 +167,8 @@
                 lf.batasIndonesia = mapBounds;
 
                 lf.map = L.map(this.$el, {
-                    zoomControl: true,
+                    // Tombol +/- dipasang sendiri di bawah: "-" naik satu tingkat wilayah (lihat naikTingkat)
+                    zoomControl: false,
                     attributionControl: true,
                     minZoom: 4,
                     maxZoom: 20,
@@ -179,6 +180,13 @@
                 });
 
 
+
+                const komponen = this;
+                new (L.Control.Zoom.extend({
+                    _zoomOut(e) {
+                        if (!this._disabled) komponen.naikTingkat();
+                    }
+                }))({ position: "topleft" }).addTo(lf.map);
 
                 lf.map.setView([-2.5, 118], 4.9);
 
@@ -463,6 +471,32 @@
                     lf.map.addLayer(lf.anak.layer);
                 } else {
                     this.lepasLayerHover(lf.anak.layer);
+                }
+            },
+
+            // Tombol "-": satu klik naik satu tingkat wilayah (desa -> kecamatan -> kabupaten -> provinsi
+            // -> pulau), bukan mundur sedikit. Zoom tujuannya masuk rentang tahap induknya: mundur satu
+            // tingkat zoom, tapi tidak sampai melompati tahap induk dan tidak tertinggal di tahap sekarang.
+            naikTingkat() {
+                const map = lf.map;
+                const zoom = map.getZoom();
+                const level = this.fokus ? this.fokus.level : this.batasLevel;
+                const tahap = this.batas.tahap.find(t => t.level === level);
+                const induk = this.batas.tahap.find(t => t.level === level - 1);
+
+                // Sudah di tahap pulau: zoom keluar biasa sampai batas peta
+                if (!tahap || !induk) {
+                    map.setZoom(Math.max(map.getMinZoom(), zoom - 1));
+                    return;
+                }
+
+                const tujuan = Math.max(map.getMinZoom(), Math.min(Math.max(zoom - 1, induk.dariZoom), tahap.dariZoom - 0.5));
+                // Wilayah yang sedang dipilih dilepas supaya tahapnya kembali mengikuti zoom
+                if (this.fokus) this.lepasPilihan();
+                if (Math.abs(tujuan - zoom) < 0.05) {
+                    this.perbaruiBatas();
+                } else {
+                    map.setZoom(tujuan);
                 }
             },
 

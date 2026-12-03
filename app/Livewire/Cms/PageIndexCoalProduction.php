@@ -14,6 +14,7 @@ class PageIndexCoalProduction extends Component
     public $description_en;
     public $image;
     public $tanggal;
+    public $diperbarui;
 
     public function mount()
     {
@@ -38,6 +39,7 @@ class PageIndexCoalProduction extends Component
         $this->description_en = $data->deskripsi_en;
         $this->image = $data->image;
         $this->tanggal = $data->tanggal;
+        $this->diperbarui = $data->updated_at;
     }
 
     public function save()
@@ -45,6 +47,15 @@ class PageIndexCoalProduction extends Component
         if (!$this->id) {
             return;
         }
+
+        $this->validate(
+            ['title_id' => 'required|string|max:255', 'title_en' => 'nullable|string|max:255'],
+            [
+                'title_id.required' => 'Judul (Bahasa Indonesia) wajib diisi.',
+                'title_id.max' => 'Judul (Bahasa Indonesia) maksimal 255 karakter.',
+                'title_en.max' => 'Judul (English) maksimal 255 karakter.',
+            ]
+        );
 
         $lama = DB::table('background')
             ->where('id', $this->id)
@@ -77,6 +88,7 @@ class PageIndexCoalProduction extends Component
         }
 
         if (!$changed) {
+            session()->flash('success', 'Tidak ada perubahan, isi halaman sudah sama dengan yang tersimpan.');
             return;
         }
 
@@ -87,7 +99,9 @@ class PageIndexCoalProduction extends Component
                 'updated_at' => now(),
             ]);
 
-        session()->flash('success', 'Data berhasil disimpan');
+        $this->diperbarui = now()->toDateTimeString();
+
+        session()->flash('success', 'Halaman berhasil disimpan.');
     }
 
 
