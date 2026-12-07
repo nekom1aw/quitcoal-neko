@@ -1,12 +1,12 @@
 {{-- Fungsi browser untuk face unlock lewat kamera, dipakai halaman login dan halaman Keamanan.
      Butuh PasskeyQC.kirim (components.cms.passkey-js). Pengenal wajahnya face-api (MIT) di
-     public/vendor/face-api, baru dimuat saat kamera dipakai. Yang dikirim ke server hanya ciri wajah
+     public/pustaka/face-api, baru dimuat saat kamera dipakai. Yang dikirim ke server hanya ciri wajah
      (128 angka); gambar kamera tidak pernah keluar dari browser. --}}
 <script>
     window.WajahQC = (() => {
         const KUNCI = "qc_wajah", KUNCI_NANTI = "qc_wajah_nanti";
-        const URL_PUSTAKA = @js(asset('vendor/face-api/face-api.esm.js'));
-        const URL_MODEL = @js(asset('vendor/face-api/model'));
+        const URL_PUSTAKA = @js(asset('pustaka/face-api/face-api.esm.js'));
+        const URL_MODEL = @js(asset('pustaka/face-api/model'));
         let faceapi = null, siap = null, aliran = null;
 
         const simpanan = {
