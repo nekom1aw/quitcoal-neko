@@ -6,7 +6,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $judul }} | QuitCoal</title>
+    <title>QuitCoal</title>
+    @include('components.favicon')
     @vite('resources/css/app.css')
     <link rel="stylesheet" href="/dflip/css/dflip.min.css">
     <link rel="stylesheet" href="/dflip/css/themify-icons.min.css">

@@ -1,5 +1,4 @@
 @extends('layouts.user')
-@section('title', $ngopini->judul . ' | QuitCoal')
 @section('content')
     <article class="mx-auto max-w-3xl px-6 py-10 sm:px-10">
         <header class="border-b-[3px] border-black pb-8">
@@ -15,7 +14,7 @@
         @endif
 
         <x-user.konten class="mt-8">
-            {!! $ngopini->isi !!}
+            {!! \App\Support\RapikanHtml::rapikan($ngopini->isi) !!}
         </x-user.konten>
 
         @if ($lain->isNotEmpty())

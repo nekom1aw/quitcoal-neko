@@ -15,7 +15,7 @@
 
     <div class="mx-auto max-w-2xl px-5 pt-10 pb-14 sm:pt-14">
         <x-user.konten>
-            {!! $item['content'] !!}
+            {!! \App\Support\RapikanHtml::rapikan($item['content']) !!}
         </x-user.konten>
     </div>
 

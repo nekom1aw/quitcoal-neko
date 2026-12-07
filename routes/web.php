@@ -101,6 +101,9 @@ Route::middleware(LanguageMiddleware::class)
         Route::get('/ngopini', [UserController::class, 'ngopiniIndex'])->name('ngopini.index');
         Route::get('/ngopini/{slug}', [UserController::class, 'ngopiniDetail'])->name('ngopini.detail');
 
+        // pencarian situs (tombol "Cari" di menu atas)
+        Route::get('/cari', [\App\Http\Controllers\CariController::class, 'index'])->middleware('throttle:60,1')->name('cari');
+
         // artikel
         Route::get('/artikel', [UserController::class, 'artikelIndex'])->name('artikel.index');
         Route::get('/artikel/{slug}', [UserController::class, 'artikelDetail'])->name('artikel.detail');

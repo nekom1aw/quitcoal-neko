@@ -19,11 +19,11 @@ class Pageindex extends Component
             ->limit(4)
             ->get(['title_id', 'title_en', 'sumber']);
 
-        // Ngopini terbaru: satu utama dan tiga di samping
+        // Ngopini terbaru: satu utama dan dua di samping
         $ngopini = DB::table('ngopini')
             ->orderByDesc('created_at')
             ->orderByDesc('id')
-            ->limit(4)
+            ->limit(3)
             ->get()
             ->map(function ($n) {
                 $n->tanggal = Carbon::parse($n->created_at)->locale(app()->getLocale())->translatedFormat('j F Y');

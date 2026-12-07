@@ -1,4 +1,4 @@
-<div class="max-w-5xl mx-auto px-4 py-10">
+<div class="max-w-5xl mx-auto px-4 pt-10 -mb-10">
 
     {{-- Header --}}
     <div class="mb-10">

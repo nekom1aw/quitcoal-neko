@@ -22,9 +22,9 @@
                     <div class="absolute right-0">
                         <div class="inline-flex items-center rounded-full border p-0.5">
                             <a href="{{ url('en' . (count(request()->segments()) > 1 ? '/' . implode('/', array_slice(request()->segments(), 1)) : '')) }}{{ request()->getQueryString() ? '?' . request()->getQueryString() : '' }}"
-                                class="px-2 py-1 rounded-full text-xs font-medium {{ request()->segment(1) === 'en' ? 'bg-green-600 text-white' : 'text-slate-700 hover:bg-green-50' }}">EN</a>
+                                class="px-2 py-1 rounded-full text-xs font-medium {{ request()->segment(1) === 'en' ? 'bg-red-600 text-white' : 'text-slate-700 hover:bg-red-50' }}">EN</a>
                             <a href="{{ url('id' . (count(request()->segments()) > 1 ? '/' . implode('/', array_slice(request()->segments(), 1)) : '')) }}{{ request()->getQueryString() ? '?' . request()->getQueryString() : '' }}"
-                                class="px-2 py-1 rounded-full text-xs font-medium {{ request()->segment(1) === 'id' ? 'bg-green-600 text-white' : 'text-slate-700 hover:bg-green-50' }}">ID</a>
+                                class="px-2 py-1 rounded-full text-xs font-medium {{ request()->segment(1) === 'id' ? 'bg-red-600 text-white' : 'text-slate-700 hover:bg-red-50' }}">ID</a>
                         </div>
                     </div>
                 </div>
@@ -47,7 +47,7 @@
 
                     <div class="hidden md:flex gap-8 text-sm tracking-wide px-8">
 
-                        <div class="relative hover:text-blue-400">
+                        <div class="relative hover:text-red-600">
                             <a href="{{ route('about') }}">
                                 {{ __('Tentang') }}
                             </a>
@@ -56,7 +56,7 @@
 
                         <div class="relative">
                             <button @click="desktopOpen = desktopOpen === 'background' ? null : 'background'"
-                                class="hover:text-blue-900 flex items-center focus:outline-none cursor-pointer">
+                                class="hover:text-red-600 flex items-center focus:outline-none cursor-pointer">
                                 {{ __('Latar Belakang') }}
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
                                     class="w-5 h-5 ml-1 transition-transform duration-200"
@@ -71,25 +71,25 @@
                                 class="absolute left-0 mt-2 min-w-max bg-white shadow-lg z-50">
 
                                 <ul class="text-sm">
-                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-blue-400">
+                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-red-600">
                                         <a href="{{ route('background.coal-crowd') }}">{{ __('Kelompok Batubara') }}</a>
                                     </li>
-                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-blue-400">
+                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-red-600">
                                         <a href="{{ route('background.coal-permit') }}">{{ __('Izin Batubara') }}</a>
                                     </li>
-                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-blue-400">
+                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-red-600">
                                         <a href="{{ route('background.regulation') }}">{{ __('Peraturan') }}</a>
                                     </li>
-                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-blue-400">
+                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-red-600">
                                         <a href="{{ route('background.benchmark-price') }}">{{ __('Harga Patokan') }}</a>
                                     </li>
-                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-blue-400">
+                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-red-600">
                                         <a href="{{ route('background.coal-production') }}">{{ __('Produksi Batubara') }}</a>
                                     </li>
-                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-blue-400">
+                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-red-600">
                                         <a href="{{ route('background.coal-consumption') }}">{{ __('Konsumsi Batubara') }}</a>
                                     </li>
-                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-blue-400">
+                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-red-600">
                                         <a href="{{ route('background.mining-and-deforestation') }}">{{ __('Pertambangan dan Deforestasi') }}</a>
                                     </li>
                                 </ul>
@@ -99,7 +99,7 @@
 
                         <!-- <div class="relative">
                             <button @click="desktopOpen = desktopOpen === 'coalruption' ? null : 'coalruption'"
-                                class="hover:text-blue-900 flex items-center focus:outline-none cursor-pointer">
+                                class="hover:text-red-600 flex items-center focus:outline-none cursor-pointer">
 
                                {{ __('Coal-Ruption') }}
 
@@ -116,7 +116,7 @@
                                 class="absolute left-0 mt-2 w-40 bg-white shadow-lg z-50">
 
                                 <ul class="text-sm">
-                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-blue-400">
+                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-red-600">
                                         <a href="{{ route('coal-ruption.cases') }}">{{ __('Kasus') }}</a>
                                     </li>
                                 </ul>
@@ -125,7 +125,7 @@
 
 
 
-                        <div class="relative hover:text-blue-400">
+                        <div class="relative hover:text-red-600">
                             <a href="{{ route('action.index')   }}">
                                 {{ __('Aksi') }}
                             </a>
@@ -135,7 +135,7 @@
 
                         <div class="relative">
                             <button @click="desktopOpen = desktopOpen === 'data' ? null : 'data'"
-                                class="hover:text-blue-900 flex items-center focus:outline-none cursor-pointer">
+                                class="hover:text-red-600 flex items-center focus:outline-none cursor-pointer">
 
                                 {{ __('Data') }}
 
@@ -152,10 +152,10 @@
                                 class="absolute left-0 mt-2 w-40 bg-white shadow-lg z-50">
 
                                 <ul class="text-sm">
-                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-blue-400">
+                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-red-600">
                                         <a href="{{ route('data.resource.index') }}">{{ __('Sumber Daya') }}</a>
                                     </li>
-                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-blue-400">
+                                    <li class="px-4 py-2 hover:bg-gray-100 hover:text-red-600">
                                         <a href="{{ route('data.check-pltu.index') }}">{{ __('Periksa PLTU') }}</a>
                                     </li>
                                 </ul>
@@ -170,7 +170,7 @@
                     {{-- DESKTOP: language switch --}}
                     <div x-data="{ open:false }" class="relative">
                         <button @click="open = !open"
-                            class="flex items-center gap-1 text-sm cursor-pointer hover:text-green-900 focus:outline-none">
+                            class="flex items-center gap-1 text-sm cursor-pointer hover:text-red-600 focus:outline-none">
                             <span class="uppercase tracking-wide">
                                 {{ request()->segment(1) === 'id' ? 'INDONESIA' : 'ENGLISH' }}
                             </span>
@@ -186,13 +186,13 @@
                             <ul class="py-1 text-sm">
                                 <li>
                                     <a href="{{ url('en' . (count(request()->segments()) > 1 ? '/' . implode('/', array_slice(request()->segments(), 1)) : '')) }}{{ request()->getQueryString() ? '?' . request()->getQueryString() : '' }}"
-                                        class="block px-4 py-2 hover:bg-gray-100 {{ request()->segment(1) === 'en' ? 'font-bold text-green-900' : 'text-slate-700' }}">
+                                        class="block px-4 py-2 hover:bg-gray-100 {{ request()->segment(1) === 'en' ? 'font-bold text-red-600' : 'text-slate-700 hover:text-red-600' }}">
                                         ENGLISH
                                     </a>
                                 </li>
                                 <li>
                                     <a href="{{ url('id' . (count(request()->segments()) > 1 ? '/' . implode('/', array_slice(request()->segments(), 1)) : '')) }}{{ request()->getQueryString() ? '?' . request()->getQueryString() : '' }}"
-                                        class="block px-4 py-2 hover:bg-gray-100 {{ request()->segment(1) === 'id' ? 'font-bold text-green-900' : 'text-slate-700' }}">
+                                        class="block px-4 py-2 hover:bg-gray-100 {{ request()->segment(1) === 'id' ? 'font-bold text-red-600' : 'text-slate-700 hover:text-red-600' }}">
                                         INDONESIA
                                     </a>
                                 </li>
@@ -202,12 +202,36 @@
                     </div>
 
 
-                    <div class="flex items-center gap-2 text-sm cursor-pointer hover:text-green-900 h-full">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <circle cx="11" cy="11" r="7" stroke-width="2"></circle>
-                            <path d="M20 20l-3.5-3.5" stroke-width="2" stroke-linecap="round"></path>
-                        </svg>
-                        <span>{{ __('Cari') }}</span>
+                    {{-- Cari: tampilan awal ikon + tulisan "Cari"; diklik berubah di tempat jadi kotak isian bergaris bawah.
+                         Lebar pembungkus tetap sama di kedua keadaan, jadi menu lain tidak bergeser. Enter membuka halaman
+                         hasil; Esc atau klik di luar (saat kotak kosong) mengembalikan tulisan "Cari". --}}
+                    <div class="mr-4 flex h-full w-32 items-center lg:w-44 2xl:mr-0"
+                        x-data="{ cari: {{ request()->routeIs('cari') && is_string(request('q')) && request('q') !== '' ? 'true' : 'false' }} }"
+                        @keydown.escape.window="cari = false"
+                        @click.outside="if (!$refs.kotakCari.value) cari = false">
+                        <button type="button" data-tombol-cari x-show="!cari"
+                            @click="cari = true; $nextTick(() => $refs.kotakCari.focus())"
+                            class="flex items-center gap-2 text-sm cursor-pointer hover:text-red-600 focus:outline-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7" stroke-width="2"></circle>
+                                <path d="M20 20l-3.5-3.5" stroke-width="2" stroke-linecap="round"></path>
+                            </svg>
+                            <span>{{ __('Cari') }}</span>
+                        </button>
+                        <form x-show="cari" x-cloak action="{{ route('cari') }}" method="get" role="search" data-kotak-cari
+                            class="flex w-full items-center gap-2 border-b-2 border-black/80 py-1 transition-colors focus-within:border-red-600">
+                            <button type="submit" class="shrink-0 text-black hover:text-red-600" aria-label="{{ __('Cari') }}">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="7" stroke-width="2"></circle>
+                                    <path d="M20 20l-3.5-3.5" stroke-width="2" stroke-linecap="round"></path>
+                                </svg>
+                            </button>
+                            <input x-ref="kotakCari" name="q" type="search" maxlength="100" autocomplete="off" required minlength="2"
+                                value="{{ request()->routeIs('cari') && is_string(request('q')) ? request('q') : '' }}"
+                                placeholder="{{ app()->getLocale() === 'en' ? 'Search…' : 'Cari…' }}"
+                                aria-label="{{ app()->getLocale() === 'en' ? 'Search keywords' : 'Kata kunci' }}"
+                                class="min-w-0 flex-1 bg-transparent text-sm placeholder:text-black/45 focus:outline-none [&::-webkit-search-cancel-button]:hidden">
+                        </form>
                     </div>
                 </div>
             </div>
@@ -224,15 +248,16 @@
                 <button @click="mobileOpen=false" class="p-2" aria-label="Close">✕</button>
             </div>
             <!-- Search input -->
-            <label class="block mb-4">
-                <div class="flex items-center gap-2 border   px-3 py-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <form action="{{ route('cari') }}" method="get" role="search" class="block mb-4">
+                <label class="flex items-center gap-2 border px-3 py-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="11" cy="11" r="7" stroke-width="2"></circle>
                         <path d="M20 20l-3.5-3.5" stroke-width="2" stroke-linecap="round"></path>
                     </svg>
-                    <input type="text" placeholder="Search..." class="w-full text-sm focus:outline-none" />
-                </div>
-            </label>
+                    <input type="search" name="q" maxlength="100" required minlength="2" enterkeyhint="search"
+                        placeholder="{{ app()->getLocale() === 'en' ? 'Search…' : 'Cari…' }}" class="w-full text-sm focus:outline-none" />
+                </label>
+            </form>
             <!-- Menu Mobile -->
             <ul class="space-y-3">
                 <a href="{{ route('about') }}" class="block font-medium py-2">
@@ -254,13 +279,13 @@
                     </button>
 
                     <ul x-show="open" x-transition class="pl-4 text-sm space-y-1">
-                        <li><a href="#" class="block py-1">{{ __('Kelompok Batubara') }}</a></li>
-                        <li><a href="#" class="block py-1">{{ __('Izin Batubara') }}</a></li>
-                        <li><a href="#" class="block py-1">{{ __('Peraturan') }}</a></li>
-                        <li><a href="#" class="block py-1">{{ __('Harga Patokan') }}</a></li>
-                        <li><a href="#" class="block py-1">{{ __('Produksi Batubara') }}</a></li>
-                        <li><a href="#" class="block py-1">{{ __('Konsumsi Batubara') }}</a></li>
-                        <li><a href="#" class="block py-1">{{ __('Mining and Deforestation') }}</a></li>
+                        <li><a href="{{ route('background.coal-crowd') }}" class="block py-1">{{ __('Kelompok Batubara') }}</a></li>
+                        <li><a href="{{ route('background.coal-permit') }}" class="block py-1">{{ __('Izin Batubara') }}</a></li>
+                        <li><a href="{{ route('background.regulation') }}" class="block py-1">{{ __('Peraturan') }}</a></li>
+                        <li><a href="{{ route('background.benchmark-price') }}" class="block py-1">{{ __('Harga Patokan') }}</a></li>
+                        <li><a href="{{ route('background.coal-production') }}" class="block py-1">{{ __('Produksi Batubara') }}</a></li>
+                        <li><a href="{{ route('background.coal-consumption') }}" class="block py-1">{{ __('Konsumsi Batubara') }}</a></li>
+                        <li><a href="{{ route('background.mining-and-deforestation') }}" class="block py-1">{{ __('Pertambangan dan Deforestasi') }}</a></li>
                     </ul>
                 </div>
 
@@ -283,7 +308,7 @@
                     </ul>
                 </li> -->
 
-                <a href="#" class="block font-medium py-2">
+                <a href="{{ route('action.index') }}" class="block font-medium py-2">
                     {{ __('Aksi') }}
                 </a>
                 <li x-data="{open:false}">
@@ -301,8 +326,8 @@
                         </svg>
                     </button>
                     <ul x-show="open" x-transition class="pl-4 text-sm space-y-1">
-                        <li><a href="#" class="block py-1">{{ __('Sumber Daya') }}</a></li>
-                        <li><a href="#" class="block py-1">{{ __('Periksa PLTU') }}</a></li>
+                        <li><a href="{{ route('data.resource.index') }}" class="block py-1">{{ __('Sumber Daya') }}</a></li>
+                        <li><a href="{{ route('data.check-pltu.index') }}" class="block py-1">{{ __('Periksa PLTU') }}</a></li>
                     </ul>
                 </li>
             </ul>

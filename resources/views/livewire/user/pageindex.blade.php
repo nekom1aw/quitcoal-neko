@@ -38,7 +38,7 @@
                 <section>
                     <div class="flex items-center justify-between mb-3">
                         <h2 class="text-black font-bold text-sm">AGENDA</h2>
-                        <a href="{{ $rute('activity.index') }}" class="text-xs font-semibold text-black hover:underline">See more >></a>
+                        <a href="{{ $rute('activity.index') }}" class="text-xs font-semibold text-black hover:underline">{{ $lokal('Lihat lebih banyak', 'See more') }} &raquo;</a>
                     </div>
                     <div class="h-[3px] bg-black w-full mb-4"></div>
 
@@ -55,7 +55,7 @@
                 <section>
                     <div class="flex items-center justify-between mb-3">
                         <h2 class="text-black font-bold text-sm">{{ $lokal('BERITA', 'NEWS') }}</h2>
-                        <a href="{{ $rute('background.coal-crowd') }}" class="text-xs font-semibold text-black hover:underline">See more >></a>
+                        <a href="{{ $rute('background.coal-crowd') }}" class="text-xs font-semibold text-black hover:underline">{{ $lokal('Lihat lebih banyak', 'See more') }} &raquo;</a>
                     </div>
                     <div class="h-[3px] bg-black w-full mb-4"></div>
 
@@ -81,57 +81,69 @@
         </div>
     </div>
 
-    {{-- Ngopini-Minerba: satu Ngopini utama dan dua berikutnya sebagai daftar di samping --}}
+    {{-- Ngopini-Minerba di latar abu-abu muda #f2f2f2, meniru situs QuitCoal lama: Ngopini terbaru besar di kiri
+         (gambar, tanggal berhias garis, judul serif, ringkasan, rata tengah), dua sebelumnya di kolom sempit kanan.
+         -mb-44 menghapus jarak putih ke footer (pb-12 halaman ini + pb-32 dari <main> di layout). --}}
     @if ($ngopini->isNotEmpty())
-        @php $utama = $ngopini->first(); @endphp
-        <div class="relative left-1/2 -translate-x-1/2 w-screen bg-black py-14 lg:py-20 text-white">
-            <div class="max-w-5xl mx-auto px-4 lg:px-0">
+        @php
+            $utama = $ngopini->first();
+            // Ngopini tanpa slug (judul tanpa huruf Latin) diarahkan ke daftar Ngopini supaya beranda tidak error
+            $tautan = fn ($n) => (string) $n->slug !== ''
+                ? route('ngopini.detail', ['locale' => app()->getLocale(), 'slug' => $n->slug])
+                : route('ngopini.index', ['locale' => app()->getLocale()]);
+            $ringkas = fn ($n) => trim(html_entity_decode(strip_tags((string) $lokal($n->deskripsi_id, trim(strip_tags((string) $n->deskripsi_en)) !== '' ? $n->deskripsi_en : null)), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        @endphp
+        <div class="relative left-1/2 -translate-x-1/2 -mb-44 w-screen bg-[#f2f2f2] py-14 text-black lg:py-20">
+            <div class="mx-auto max-w-5xl px-4 lg:px-0">
 
-                <div class="grid grid-cols-1 gap-4 border-b-[3px] border-white pb-6 lg:grid-cols-12 lg:items-end lg:gap-10">
-                    <div class="lg:col-span-5">
-                        <div class="text-xs uppercase tracking-[0.2em] text-white/60">{{ $lokal('Diskusi', 'Discussion') }}</div>
+                <div class="flex flex-wrap items-end justify-between gap-4 border-b-[3px] border-black pb-6">
+                    <div>
+                        <div class="text-xs uppercase tracking-[0.2em] text-black/60">{{ $lokal('Diskusi', 'Discussion') }}</div>
                         <h2 class="mt-2 text-3xl font-bold leading-none sm:text-4xl">Ngopini-Minerba</h2>
                     </div>
-                    <p class="text-sm leading-relaxed text-white/70 lg:col-span-7">
-                        {{ $lokal('Digagas Auriga Nusantara sebagai dialog antar-pemangku kepentingan perihal pertambangan dan energi. Mengundang kehadiran akademisi, praktisi, pemerintah, masyarakat sipil, dan media.', 'Initiated by Auriga Nusantara as a multi-stakeholder dialogue on mining and energy, bringing together academics, practitioners, government, civil society, and the media.') }}
-                    </p>
+                    <a href="{{ $rute('ngopini.index') }}"
+                        class="inline-flex items-center gap-2 border border-black px-4 py-2 text-xs font-semibold uppercase tracking-wider transition hover:bg-black hover:text-white">
+                        {{ $lokal('Semua Ngopini', 'All Ngopini') }} <span aria-hidden="true">→</span>
+                    </a>
                 </div>
 
-                <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
-                    {{-- Utama --}}
-                    <a href="{{ route('ngopini.detail', ['locale' => app()->getLocale(), 'slug' => $utama->slug]) }}" class="group block lg:col-span-7">
-                        <div class="aspect-video w-full overflow-hidden bg-white/5">
-                            <img src="{{ asset('storage/' . $utama->flayer_id) }}" alt="" class="h-full w-full object-cover object-top">
+                <div class="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+                    {{-- Terbaru: gambar besar, lalu tanggal berhias garis, judul serif, dan ringkasan, semuanya rata tengah --}}
+                    <a href="{{ $tautan($utama) }}" class="group block lg:col-span-9">
+                        <div class="aspect-video overflow-hidden bg-black/5">
+                            <img src="{{ asset('storage/' . $utama->flayer_id) }}" alt=""
+                                class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]">
                         </div>
-                        <div class="mt-5 flex items-center gap-3 text-xs text-white/60">
-                            <span class="bg-white px-2 py-0.5 font-semibold uppercase tracking-wider text-black">{{ $lokal('Terbaru', 'Latest') }}</span>
-                            <span>{{ $utama->tanggal }}</span>
+                        <div class="mt-8 flex items-center justify-center gap-3 text-black/70" aria-hidden="false">
+                            <span class="hidden h-px w-16 bg-black/40 sm:block sm:w-32"></span>
+                            <span class="hidden text-black/40 sm:inline" aria-hidden="true">///</span>
+                            <span class="px-2 text-base text-black sm:text-xl">{{ $utama->tanggal }}</span>
+                            <span class="hidden text-black/40 sm:inline" aria-hidden="true">///</span>
+                            <span class="hidden h-px w-16 bg-black/40 sm:block sm:w-32"></span>
                         </div>
-                        <h3 class="mt-3 text-2xl font-bold leading-tight group-hover:underline underline-offset-4 sm:text-3xl">{{ $lokal($utama->judul_id, $utama->judul_en) }}</h3>
-                        <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-white/70">{{ strip_tags($utama->deskripsi_id) }}</p>
+                        <h3 class="mx-auto mt-6 max-w-3xl text-center font-['Noto_Serif',Georgia,serif] text-[24px] leading-tight text-black group-hover:underline underline-offset-[6px] decoration-1 sm:text-[32px]">
+                            {{ $lokal($utama->judul_id, $utama->judul_en) }}
+                        </h3>
+                        <p class="mx-auto mt-5 max-w-3xl text-center line-clamp-2 text-[14px] leading-relaxed text-black/75">{{ $ringkas($utama) }}</p>
                     </a>
 
-                    {{-- Berikutnya --}}
-                    <div class="lg:col-span-5">
-                        <div class="flex items-center justify-between">
-                            <div class="text-xs uppercase tracking-[0.2em] text-white/60">{{ $lokal('Sebelumnya', 'Previously') }}</div>
-                            <a href="{{ $rute('ngopini.index') }}" class="text-xs font-semibold text-white hover:underline underline-offset-4">{{ $lokal('Semua Ngopini', 'All Ngopini') }} →</a>
-                        </div>
-                        <div class="mt-4 divide-y divide-white/15 border-y border-white/15">
+                    {{-- Sebelumnya: kolom sempit di kanan, gambar utuh lalu judul serif dan ringkasan --}}
+                    @if ($ngopini->count() > 1)
+                        <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-1 lg:content-start">
                             @foreach ($ngopini->skip(1) as $n)
-                                <a href="{{ route('ngopini.detail', ['locale' => app()->getLocale(), 'slug' => $n->slug]) }}" class="group flex gap-4 py-5">
-                                    <div class="aspect-[4/3] w-32 shrink-0 overflow-hidden bg-white/5 sm:w-40">
-                                        <img src="{{ asset('storage/' . $n->flayer_id) }}" alt="" loading="lazy" class="h-full w-full object-cover object-top">
+                                <a href="{{ $tautan($n) }}" class="group block">
+                                    <div class="overflow-hidden bg-black/5">
+                                        <img src="{{ asset('storage/' . $n->flayer_id) }}" alt="" loading="lazy"
+                                            class="h-auto w-full transition duration-500 group-hover:scale-[1.03]">
                                     </div>
-                                    <div class="min-w-0">
-                                        <div class="text-[11px] text-white/60">{{ $n->tanggal }}</div>
-                                        <h3 class="mt-1 text-base font-semibold leading-snug group-hover:underline underline-offset-4">{{ $lokal($n->judul_id, $n->judul_en) }}</h3>
-                                        <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-white/60">{{ strip_tags($n->deskripsi_id) }}</p>
-                                    </div>
+                                    <h3 class="mt-4 font-['Noto_Serif',Georgia,serif] text-[18px] leading-snug text-black group-hover:underline underline-offset-4 decoration-1">
+                                        {{ $lokal($n->judul_id, $n->judul_en) }}
+                                    </h3>
+                                    <p class="mt-3 line-clamp-4 text-[12px] leading-relaxed text-black/75">{{ $ringkas($n) }}</p>
                                 </a>
                             @endforeach
                         </div>
-                    </div>
+                    @endif
                 </div>
 
             </div>
