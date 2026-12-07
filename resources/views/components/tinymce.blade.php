@@ -19,14 +19,11 @@
                                 // ke halaman CMS), supaya tetap benar di halaman publik mana pun dan di domain lain
                                 relative_urls: false,
                                 remove_script_host: true,
-                                forced_root_block: '',
                                 allow_html_in_named_anchor: true,
                                 cleanup: false,
                                 valid_children: '+body[iframe]',
                                 sandbox_iframes: false,
 
-                                // Jangan hapus atribut iframe saat paste
-                                paste_enable_default_filters: false,
                                 paste_as_text: false,
 
                                 // Embed (iframe) selebar kolom; TinyMCE membungkusnya dengan span inline-block yang
@@ -35,8 +32,6 @@
 
                                 font_size_formats: '8pt 10pt 12pt 14pt 16pt 18pt 24pt 36pt 48pt',
                                 menubar: 'file edit view insert format tools table',
-                                skin: true,
-                                content_css: true,
                                 license_key: 'gpl',
                                 style_formats:[
                                     {title:'Text Styles',items:[

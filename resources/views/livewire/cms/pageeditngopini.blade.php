@@ -9,6 +9,7 @@
             ['model' => 'isi', 'label' => 'Isi', 'jenis' => 'editor'],
         ],
         'samping' => [
+            ['jenis' => 'tanggal', 'model' => 'tanggal', 'label' => 'Tanggal', 'wajib' => true, 'petunjuk' => 'Tanggal acara. Tampil di beranda dan daftar Ngopini, juga menentukan urutan.'],
             ['jenis' => 'gambar', 'model' => 'flayer_id', 'label' => 'Flyer (ID)', 'lama' => $old_flayer_id, 'wajib' => false, 'petunjuk' => 'JPG/PNG/WebP, maks. 2 MB.'],
             ['jenis' => 'gambar', 'model' => 'flayer_en', 'label' => 'Flyer (EN)', 'lama' => $old_flayer_en, 'petunjuk' => 'Opsional. Kalau kosong, memakai flyer Indonesia.'],
         ],

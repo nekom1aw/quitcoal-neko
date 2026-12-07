@@ -23,6 +23,15 @@ class Pageinsertngopini extends Component
     public $isi_id;
     public $isi_en;
 
+    // Tanggal acara. Disimpan di created_at, yang sejak awal dipakai situs sebagai tanggal Ngopini
+    // (ditampilkan di beranda/daftar dan menentukan urutan).
+    public $tanggal;
+
+    public function mount()
+    {
+        $this->tanggal = now('Asia/Jakarta')->toDateString();
+    }
+
     public function updatedFlayerEn()
     {
         if (!$this->flayer_en && $this->flayer_id) {
@@ -41,7 +50,10 @@ class Pageinsertngopini extends Component
             'isi_en' => 'nullable|string',
             'flayer_id' => 'required|image|max:2048',
             'flayer_en' => 'nullable|image|max:2048',
+            'tanggal' => 'required|date',
         ], [
+            'tanggal.required' => 'Tanggal wajib diisi.',
+            'tanggal.date' => 'Tanggal tidak valid.',
             'judul_id.required' => 'Judul (Bahasa Indonesia) wajib diisi.',
             'judul_id.max' => 'Judul (Bahasa Indonesia) maksimal 255 karakter.',
             'judul_en.max' => 'Judul (English) maksimal 255 karakter.',
@@ -73,7 +85,7 @@ class Pageinsertngopini extends Component
             'isi_id' => $this->isi_id,
             'isi_en' => $this->isi_en,
             'slug' => $slug,
-            'created_at' => now(),
+            'created_at' => \Illuminate\Support\Carbon::parse($this->tanggal . ' ' . now()->format('H:i:s')),
             'updated_at' => now(),
         ]);
 

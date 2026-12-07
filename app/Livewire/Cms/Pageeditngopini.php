@@ -28,6 +28,11 @@ class Pageeditngopini extends Component
     public $isi_id;
     public $isi_en;
 
+    // Tanggal acara. Disimpan di created_at, yang sejak awal dipakai situs sebagai tanggal Ngopini
+    // (ditampilkan di beranda/daftar dan menentukan urutan). Jam lamanya dipertahankan.
+    public $tanggal;
+    public $jam_lama;
+
     public function mount( $id)
     {
         $this->id = $id;
@@ -49,6 +54,10 @@ class Pageeditngopini extends Component
 
         $this->isi_id = $data->isi_id;
         $this->isi_en = $data->isi_en;
+
+        $dibuat = $data->created_at ? \Illuminate\Support\Carbon::parse($data->created_at) : now();
+        $this->tanggal = $dibuat->toDateString();
+        $this->jam_lama = $dibuat->format('H:i:s');
     }
 
 
@@ -63,7 +72,10 @@ class Pageeditngopini extends Component
             'isi_en' => 'nullable|string',
             'flayer_id' => 'nullable|image|max:2048',
             'flayer_en' => 'nullable|image|max:2048',
+            'tanggal' => 'required|date',
         ], [
+            'tanggal.required' => 'Tanggal wajib diisi.',
+            'tanggal.date' => 'Tanggal tidak valid.',
             'judul_id.required' => 'Judul (Bahasa Indonesia) wajib diisi.',
             'judul_id.max' => 'Judul (Bahasa Indonesia) maksimal 255 karakter.',
             'judul_en.max' => 'Judul (English) maksimal 255 karakter.',
@@ -110,6 +122,7 @@ class Pageeditngopini extends Component
             'isi_id' => $this->isi_id,
             'isi_en' => $this->isi_en,
             'slug' => $slug,
+            'created_at' => \Illuminate\Support\Carbon::parse($this->tanggal . ' ' . ($this->jam_lama ?: '00:00:00')),
             'updated_at' => now(),
         ]);
 
